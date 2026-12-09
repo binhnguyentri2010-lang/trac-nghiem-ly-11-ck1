@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#162b42" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23162b42'/%3E%3Cpath d='M4 16 Q10 6 16 16 T28 16' stroke='%239ec8ea' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.8' fill='%23d4a664'/%3E%3C/svg%3E" />
+  <title>WAVE ATELIER — Ôn tập Vật lí 11 Cuối học kỳ I</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="lobby-shell">
+    <header class="poster-masthead">
+      <div class="masthead-wave-bg" aria-hidden="true">
+        <svg viewBox="0 0 1200 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 160 C 150 60, 300 260, 450 160 C 600 60, 750 260, 900 160 C 1050 60, 1150 220, 1200 160" stroke="#9ec8ea" stroke-width="1.5"/>
+          <path d="M0 190 C 180 90, 320 290, 500 190 C 680 90, 820 290, 1000 190 C 1100 130, 1160 220, 1200 190" stroke="#d4a664" stroke-width="1.1"/>
+          <circle cx="960" cy="70" r="140" stroke="#9ec8ea" stroke-width="0.9"/>
+          <circle cx="960" cy="70" r="220" stroke="#9ec8ea" stroke-width="0.7"/>
+        </svg>
+      </div>
+
+      <div class="masthead-inner">
+        <div class="masthead-top-row">
+          <div class="monograph-mark">
+            <span class="monograph-dot" aria-hidden="true"></span>
+            <span>VẬT LÍ 11 · CHƯƠNG II: SÓNG · ÔN TẬP CUỐI HỌC KỲ I</span>
+          </div>
+          <div class="masthead-actions">
+            <button type="button" id="btn-theme-lobby" class="btn-masthead" aria-label="Đổi giao diện Sáng / Tối">
+              <span>Tối</span>
+            </button>
+            <button type="button" id="btn-share-lobby" class="btn-masthead">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
+              </svg>
+              <span>Chia sẻ</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="masthead-grid">
+          <div>
+            <h1 class="poster-title">Bàn Soi Sóng &amp; Quang Học — Ôn Tập Cuối Kỳ I</h1>
+            <p class="poster-subtitle">
+              Lọc trọn vẹn <strong>550 câu hỏi</strong> Trắc nghiệm nhiều lựa chọn &amp; Đúng/Sai từ đề cương cuối kì I, gom gọn thành <strong>5 bài độc lập</strong> (Bài 8, 9, 11, 12, 13). Tích hợp đủ 27 hình đồ thị gốc phóng to, lời giải chi tiết không nhảy bước và mẹo bấm Casio fx&#8209;880BTG.
+            </p>
+            <div class="masthead-kpi-strip">
+              <span class="kpi-pill"><strong>457</strong> Trắc nghiệm ABCD</span>
+              <span class="kpi-pill"><strong>93</strong> Đúng/Sai (372 ý)</span>
+              <span class="kpi-pill"><strong>27</strong> Đồ thị gốc HD</span>
+              <span class="kpi-pill">Chạy 100% Offline</span>
+            </div>
+          </div>
+
+          <aside class="masthead-summary-panel" aria-label="Tiến độ riêng từng bài">
+            <div class="overall-stat-row">
+              <span class="overall-stat-label">Sổ theo dõi 5 bài độc lập</span>
+              <span class="overall-stat-badge">Tự động lưu</span>
+            </div>
+            <div class="independent-ledger-list" id="independent-ledger-list">
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 8 · Mô tả sóng</span><span class="ledger-lesson-val">0 / 88 câu</span></div>
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 9 · Sóng ngang &amp; dọc</span><span class="ledger-lesson-val">0 / 40 câu</span></div>
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 11 · Sóng điện từ</span><span class="ledger-lesson-val">0 / 131 câu</span></div>
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 12 · Giao thoa sóng</span><span class="ledger-lesson-val">0 / 184 câu</span></div>
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 13 · Sóng dừng</span><span class="ledger-lesson-val">0 / 107 câu</span></div>
+            </div>
+            <p class="overall-stat-caption" id="overall-stat-caption">
+              Mỗi bài chấm điểm và tự lưu tiến độ tách biệt trên thiết bị của bạn.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <section class="plates-section" aria-labelledby="plates-heading">
+      <div class="plates-section-head">
+        <h2 id="plates-heading" class="plates-heading">Chọn 1 Trong 5 Bài Ôn Tập Độc Lập</h2>
+        <p id="plates-note" class="plates-note">Bài 8 (88 câu) · Bài 9 (40 câu) · Bài 11 (131 câu) · Bài 12 (184 câu) · Bài 13 (107 câu)</p>
+      </div>
+
+      <div id="specimen-plates-grid" class="specimen-plates-grid">
+        <noscript>Bạn vui lòng bật JavaScript để tải ngân hàng câu hỏi Vật lí 11.</noscript>
+      </div>
+    </section>
+
+    <footer class="lobby-footer-guide">
+      <div>
+        <strong>Chế độ bàn soi tập trung:</strong> Chọn <em>Phản hồi tức thì</em> để xem lời giải &amp; mẹo Casio từng câu, hoặc <em>Thi trọn bài</em> với barem Đúng/Sai lũy tiến (0,10 – 0,25 – 0,50 – 1,00đ).
+      </div>
+      <div class="kbd-guide-group" aria-label="Phím tắt bàn phím máy tính">
+        <span>Phím tắt:</span>
+        <span class="kbd-chip">1–4 / A–D</span>
+        <span class="kbd-chip">← / →</span>
+        <span class="kbd-chip">Enter</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./quiz-data.js"></script>
+  <script src="./physics-core.js"></script>
+  <script src="./lobby.js"></script>
+</body>
+</html>
