@@ -1,0 +1,2350 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#142d48"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='10' fill='%23162b42'/%3E%3Cpath d='M4 19Q11 0 19 19T34 19' fill='none' stroke='%23a8d6ff' stroke-width='3'/%3E%3C/svg%3E"><title>Dao động & Sóng · Vật lí 11</title><style>
+/* ==========================================================================
+   WAVE ATELIER — VẬT LÍ 11 CUỐI KÌ I (PRECISION OPTICS DESIGN SYSTEM)
+   Palette: Slate-Cobalt Optics (OKLCH/APCA-W3 calibrated, Chroma <= 0.16)
+   Modes  : Light Paper Optics (default) + Midnight Obsidian Slate (dark)
+   Safari iPhone 375px/320px hardened · Zero Georgia bold on Windows
+   ========================================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Core Surfaces (Light — Warm Technical Lab Paper) */
+  --bg: #eef2f6;
+  --bg-subtle: #e4eaf1;
+  --surface: #fbfcfe;
+  --surface-elevated: #ffffff;
+  --surface-tinted: #f2f6fa;
+
+  /* Deep Observatory Navy Masthead & Primary Slate Cobalt */
+  --navy: #162b42;
+  --navy-deep: #0e1e30;
+  --navy-soft: #213c59;
+  --accent: #275680;
+  --accent-hover: #1d4467;
+  --accent-soft: #e4eef7;
+  --accent-border: #adc7df;
+  --on-accent: #f8fbfe;
+
+  /* Precision Brass (Flag / Score / Fine Metallic Accent) */
+  --brass: #916226;
+  --brass-bright: #d4a664;
+  --brass-soft: #faf2e4;
+  --brass-border: #dec397;
+
+  /* Semantic Status (APCA |Lc| >= 75 text) */
+  --ok: #156647;
+  --ok-solid: #1b7a55;
+  --ok-soft: #e6f4ee;
+  --ok-border: #9ad1ba;
+
+  --bad: #a83232;
+  --bad-solid: #be3b3b;
+  --bad-soft: #fbecec;
+  --bad-border: #e5a9a9;
+
+  --warn: #8c5a14;
+  --warn-soft: #fdf4e3;
+  --warn-border: #e3c48c;
+
+  /* Typography Ink & Structural Rules */
+  --ink: #162332;
+  --ink-secondary: #34475b;
+  --ink-muted: #50647a;
+  --rule: #d3dce6;
+  --rule-strong: #b4c2d1;
+
+  /* Masthead text tokens */
+  --masthead-ink: #f4f7fb;
+  --masthead-muted: rgba(235, 242, 250, 0.84);
+  --masthead-border: rgba(169, 201, 232, 0.24);
+  --masthead-accent: #9ec8ea;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 31, 50, 0.05);
+  --shadow-sm: 0 3px 10px rgba(15, 31, 50, 0.06), 0 1px 2px rgba(15, 31, 50, 0.04);
+  --shadow-md: 0 10px 28px rgba(15, 31, 50, 0.09), 0 2px 6px rgba(15, 31, 50, 0.05);
+  --shadow-lg: 0 20px 48px rgba(9, 20, 34, 0.24);
+
+  /* Typography — Zero Georgia bold on Windows (EXP-WEB-VN-GEORGIA) */
+  --font-display: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", "Times New Roman", serif;
+  --font-sans: "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  /* Geometry (Concentric radii: R_out = R_in + P) */
+  --stage-max: 760px;
+  --lobby-max: 1100px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Spring-like smooth ease (critically damped feel) */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dock-height: 70px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0c141f;
+  --bg-subtle: #111c2b;
+  --surface: #142131;
+  --surface-elevated: #19293d;
+  --surface-tinted: #18273a;
+
+  --navy: #122133;
+  --navy-deep: #0a1420;
+  --navy-soft: #1a2f47;
+  --accent: #7ab7e6;
+  --accent-hover: #96c8ee;
+  --accent-soft: rgba(122, 183, 230, 0.14);
+  --accent-border: rgba(122, 183, 230, 0.38);
+  --on-accent: #f4f8fc;
+
+  --brass: #e0b572;
+  --brass-bright: #e6bf82;
+  --brass-soft: rgba(224, 181, 114, 0.14);
+  --brass-border: rgba(224, 181, 114, 0.36);
+
+  --ok: #5cd1a3;
+  --ok-solid: #1e7f5a;
+  --ok-soft: rgba(45, 168, 120, 0.15);
+  --ok-border: rgba(92, 209, 163, 0.38);
+
+  --bad: #f08a8a;
+  --bad-solid: #b83d3d;
+  --bad-soft: rgba(224, 92, 92, 0.16);
+  --bad-border: rgba(240, 138, 138, 0.4);
+
+  --warn: #e5b769;
+  --warn-soft: rgba(229, 183, 105, 0.15);
+  --warn-border: rgba(229, 183, 105, 0.38);
+
+  --ink: #eaf1f8;
+  --ink-secondary: #c5d4e4;
+  --ink-muted: #93a8bf;
+  --rule: #25384f;
+  --rule-strong: #374f6b;
+
+  --masthead-ink: #eef4fa;
+  --masthead-muted: rgba(214, 228, 244, 0.84);
+  --masthead-border: rgba(122, 183, 230, 0.24);
+  --masthead-accent: #8ac2ec;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font-sans);overflow-wrap:anywhere}main,nav{width:min(1100px,92%);margin:auto}nav,.row,.tools,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,.row{justify-content:space-between}nav{padding:18px 0}button,select{cursor:pointer;color:inherit;background:var(--surface);border:1px solid var(--rule);font:600 15px var(--font-sans);border-radius:11px;min-height:44px;padding:10px 16px}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid var(--brass-bright)}
+@media(hover:hover){button:enabled:hover{border-color:var(--accent);box-shadow:var(--shadow-sm)}}
+.logo{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:1.3px;background:none;padding:0;border:0}.logo svg{background:#162b42;border-radius:11px}small,.tag{font:600 12px/1.5 var(--font-mono);letter-spacing:1.3px;text-transform:uppercase;color:var(--ink-muted)}.tag{color:var(--brass)}.name{font-size:14px;font-weight:650}.name:before{content:'●';margin-right:6px;color:var(--brass-bright)}
+header{background:linear-gradient(110deg,#0f2339,#193b59);color:#fff;position:relative;overflow:hidden;padding:40px;border-radius:23px}header svg{mask-image:linear-gradient(90deg,transparent,#000 15%);position:absolute;right:0;top:0;height:100%;width:49%}header>div{position:relative}header small{color:#ebc587}h1,h2,h3{font-family:var(--font-display);line-height:1.13;margin:0}h1{font-size:clamp(34px,5.3vw,66px);letter-spacing:-.04em;margin:14px 0}h1 i{color:#e6bb7e}header p{color:#d7e7f5;margin:0 0 26px}.gold{background:#edc58d;color:#142940;border:0;padding:13px 22px}.primary,.chosen{background:var(--accent);color:var(--bg);border-color:transparent}.panel,article{background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:24px;box-shadow:var(--shadow-xs)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.section{margin:28px 0 16px}h2{font-size:30px}h3{font-size:26px;margin:5px 0}.muted,footer{color:var(--ink-muted);font-size:14px}.bar{height:5px;background:var(--rule);border-radius:5px;margin:15px 0;overflow:hidden}.bar div{background:var(--accent);height:100%}.topic{display:flex;align-items:center;text-align:left;gap:13px;width:100%;padding:13px 0;border:none;border-top:1px solid var(--rule);border-radius:0;background:transparent}.topic b,.key{background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:7px;font:600 14px var(--font-mono);min-width:34px;text-align:center}.topic span{margin-left:auto;white-space:nowrap;font-size:14px;color:var(--ink-muted)}footer{margin:22px auto 45px}.switch{padding:4px;background:var(--bg-subtle);border-radius:13px}.switch button{background:transparent;border:none;color:var(--ink-muted)}.switch .active{color:var(--ink);background:var(--surface);box-shadow:var(--shadow-sm)}
+.stage{max-width:850px;margin:auto;padding-bottom:45px}.question{font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.5;margin:18px 0}.opt{display:flex;gap:13px;align-items:center;width:100%;font-weight:450;text-align:left;line-height:1.5;font-size:17px;margin-top:10px;padding:13px;background:var(--surface-elevated)}.opt:disabled,.pair button:disabled{opacity:1}.good,.bad,.picked{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-border)}.bad{background:var(--bad-soft);color:var(--bad);border-color:var(--bad-border)}.picked{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}.tf{padding:14px 0;border-top:1px solid var(--rule);font-size:17px}.pair{margin-top:10px}.pair button{min-width:83px}.note{background:var(--surface-tinted);padding:14px;border-left:3px solid var(--brass-bright);margin-top:12px;border-radius:6px}.foot{margin-top:18px}.map{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0}.map button{padding:5px;min-width:44px}.here{outline:2px solid var(--brass-bright)}summary{cursor:pointer;font-weight:600;padding:12px 0}details{margin-top:12px}.plot{display:block;width:100%;max-width:540px;margin:auto;height:auto}.score{font:700 46px var(--font-display);color:var(--accent)}#notice{color:var(--bad);text-align:center}select{max-width:100%}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:25px 20px 80px}header svg{width:100%;height:105px;top:auto;bottom:-12px}header p{font-size:14px;margin-bottom:18px}.panel,article{padding:16px}.section{margin-top:21px}.topic{gap:9px}button,select{padding:9px 12px}.name{font-size:12px}.logo{font-size:13px}.tools{gap:6px}small,.tag{font-size:11px;letter-spacing:1px}.opt{padding:11px;font-size:16px}.foot button{flex:auto}h2{font-size:26px}nav{padding:12px 0}.switch{width:100%}.switch button{flex:1}.question{font-size:18px}}
+body{background:linear-gradient(180deg,var(--bg-subtle),var(--bg) 580px) fixed}nav{padding:15px 0}.name{margin-right:6px}header{background:radial-gradient(ellipse at 85% 80%,#20567a,transparent 56%),linear-gradient(120deg,#0b2037,#15324e);padding:34px 38px;box-shadow:0 12px 30px #10284218}header small{letter-spacing:1.7px}header p{margin-bottom:21px}header svg{width:48%}h1{font-size:clamp(34px,5.1vw,63px)}.glass{border-color:#97bfdf66;color:white;background:#ffffff0c;padding:12px 18px}.glass:hover{background:#ffffff20}.gold{background:linear-gradient(125deg,#ffe0ad,#eab979)}.grid article{position:relative;overflow:hidden;padding:0 22px 8px}.grid article>.row{margin:0 -22px;padding:20px 22px 17px;background:linear-gradient(105deg,var(--accent-soft),var(--surface))}.grid article+article>.row{background:linear-gradient(105deg,var(--brass-soft),var(--surface))}.grid article+article .topic b{background:var(--brass-soft);color:var(--brass)}.grid article .bar{height:4px;margin:0 -22px 4px}.grid article+article .bar div{background:var(--brass)}.grid h3{display:flex;align-items:center;gap:14px}.grid h3 svg{width:65px;height:30px;color:var(--accent)}.grid article+article svg{color:var(--brass)}.grid .row button{font-size:14px}.topic{font-size:16px;min-height:61px}.topic:first-of-type{border-top:0}.topic span{font-weight:500}.topic em{font:600 13px var(--font-mono);color:var(--ok)}.section{margin:26px 0 10px}.stage article{padding:24px 28px 0}.stage article .foot{position:sticky;bottom:0;border-top:1px solid var(--rule);background:var(--surface);padding:12px 0 max(12px,env(safe-area-inset-bottom));border-radius:0 0 18px 18px}.stage article .foot button{min-width:110px}.note{line-height:1.65}.good .key,.bad .key,.picked .key{color:white;background:var(--ok-solid)}.bad .key{background:var(--bad-solid)}.picked .key{background:#275680}.opt{border-radius:13px}.stage details{padding:2px 16px;background:var(--surface);border:1px solid var(--rule);border-radius:14px}.stage details[open]{padding-bottom:10px}.filters button{font-size:14px}.stage>.row:first-child strong{max-width:60%;text-align:center}.stage>.row:first-child{margin-top:5px}.stage .tag{color:var(--accent)}.map{max-height:46vh;overflow:auto;padding:4px}.ring{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle closest-side,var(--bg) 83%,transparent 86%),conic-gradient(var(--accent) var(--pc),var(--rule) 0);font:600 11px var(--font-mono);color:var(--ink)}.progress{display:flex;align-items:center;gap:9px}.topic,.opt,.gold,.glass{transition:background-color .16s,transform .16s}
+@media(hover:hover){.topic:hover:enabled{color:var(--accent);box-shadow:none;background:var(--surface-tinted)}.gold:hover,.glass:hover{transform:translateY(-2px)}.opt:enabled:hover{background:var(--accent-soft)}}
+@media(max-width:760px){header{padding:24px 18px 81px}header svg{width:100%;bottom:-15px}header .tools button{font-size:14px;padding:10px 13px}header p{margin:10px 0 16px}header small{font-size:10px}nav{padding:10px 0}.section{margin-top:20px}.grid article{padding:0 15px 5px}.grid article>.row{margin:0 -15px;padding:15px}.grid h3{font-size:24px;gap:9px}.grid h3 svg{width:46px}.grid .row button{font-size:13px;padding:8px}.topic{font-size:15px}.topic span{font-size:13px}.stage article{padding:14px 14px 0}.stage>.row:first-child strong{order:3;max-width:100%;width:100%;text-align:left;font-size:18px}.stage .tag{letter-spacing:0;font-size:11px}.stage article>.row:first-child button{font-size:13px;padding:8px}.stage article .foot{margin-top:12px}.stage .opt{font-size:16px}.progress{gap:6px}.ring{width:32px;height:32px}.section+.row{font-size:13px}.section+.row>span{max-width:54%}.filters{gap:5px}.filters button{padding:8px;font-size:13px}}
+@media(max-width:365px){header .tools button{padding:8px;font-size:13px}header small{letter-spacing:.7px}.grid h3 svg{display:none}.stage article .foot button{min-width:0}.stage article>.row:first-child button{font-size:12px}.section+.row>span{max-width:50%}.topic{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style><body><nav><button class="logo" onclick="home()"><svg width="38" height="38" viewBox="0 0 38 38"><path d="M4 19 Q11 0 19 19T34 19" stroke="#a8d6ff" fill="none" stroke-width="2.5"/><circle cx="19" cy="19" r="3" fill="#edc58d"/></svg>VẬT LÍ 11</button><div class="tools"><span class="name">Na béo</span><button id="theme" onclick="state.dark=!state.dark;theme();save()"></button></div></nav><div id="notice"></div><main id="app"></main><script>
+const bank=[
+ {
+  "c": 0,
+  "p": 1,
+  "n": 1,
+  "g": 0,
+  "a": "A",
+  "t": "Dao động là chuyển động có",
+  "o": [
+   "giới hạn trong không gian lặp đi lặp lại nhiều lần quanh một vị trí cân bằng.",
+   "qua lại hai bên vị trí cân bằng và không giới hạn không gian.",
+   "vị trí chuyển động được lặp lại như cũ sau những khoảng thời gian bằng nhau.",
+   "lặp đi lặp lại nhiều lần có giới hạn trong không gian."
+  ],
+  "e": [
+   "Dao động cơ có giới hạn trong không gian và lặp đi lặp lại quanh một vị trí cân bằng xác định."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 1,
+  "n": 2,
+  "g": 0,
+  "a": "C",
+  "t": "Dao động điều hòa là",
+  "o": [
+   "những chuyển động có trạng thái lặp đi lặp lại như cũ sau những khoảng thời gian bằng nhau.",
+   "những chuyển động có giới hạn trong không gian, lặp đi lặp lại quanh một vị trí cân bằng.",
+   "dao động được mô tả bằng một định luật dạng sin (hay cosin) đối với thời gian.",
+   "dao động có biên độ phụ thuộc vào tần số riêng của hệ dao động."
+  ],
+  "e": [
+   "Li độ trong dao động điều hòa là một hàm sin hoặc cosin của thời gian."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 1,
+  "n": 3,
+  "g": 0,
+  "a": "B",
+  "t": "Dao động tự do là dao động mà chu kì",
+  "o": [
+   "không phụ thuộc vào các đặc tính của hệ.",
+   "chỉ phụ thuộc vào các đặc tính của hệ, không phụ thuộc vào các yếu tố bên ngoài.",
+   "chỉ phụ thuộc vào các đặc tính của hệ.",
+   "không phụ thuộc vào các yếu tố bên ngoài."
+  ],
+  "e": [
+   "Chu kì riêng do đặc tính của hệ quyết định. Đề chọn B vì phát biểu đầy đủ nhất, dù C diễn đạt tương đương."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 1,
+  "n": 4,
+  "g": 0,
+  "a": "B",
+  "t": "Chọn phương trình biểu thị cho dao động điều hòa của một chất điểm?",
+  "o": [
+   "x = A cos(ω + φ₀t) (cm).",
+   "x = A cos(ωt + φ₀) (cm).",
+   "x = A cos(ωt² + φ₀) (cm).",
+   "x = At cos(ωt + φ₀) (cm)."
+  ],
+  "e": [
+   "Với ω là tần số góc và φ₀ là pha ban đầu, phương trình chuẩn là x = A cos(ωt + φ₀), trong đó A và ω là các hằng số dương."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 1,
+  "n": 5,
+  "g": 0,
+  "a": "C",
+  "t": "Một vật dao động điều hòa trên trục Ox quanh vị trí cân bằng O. Gọi A, ω và φ lần lượt là biên độ, tần số góc và pha ban đầu của dao động. Biểu thức li độ của vật theo thời gian t là",
+  "o": [
+   "x = t cos(ωA + φ).",
+   "x = φ cos(ωA + t).",
+   "x = A cos(ωt + φ).",
+   "x = ωA cos(tφ + A)."
+  ],
+  "e": [
+   "Biên độ A đứng trước hàm cosin, còn pha tại thời điểm t là ωt + φ."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 1,
+  "n": 6,
+  "g": 0,
+  "a": "C",
+  "t": "Một vật dao động điều hòa trên trục Ox quanh vị trí cân bằng O theo phương trình x = A cos(ωt + φ) với A &gt; 0, ω &gt; 0. Đại lượng A trong phương trình được gọi là",
+  "o": [
+   "li độ của dao động.",
+   "tần số của dao động.",
+   "biên độ của dao động.",
+   "chu kì của dao động."
+  ],
+  "e": [
+   "A là độ lớn cực đại của li độ, tức biên độ dao động."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 1,
+  "n": 7,
+  "g": 0,
+  "a": "B",
+  "t": "Biên độ dao động của một vật dao động điều hòa là",
+  "o": [
+   "độ dài quỹ đạo chuyển động của vật.",
+   "độ lớn cực đại của li độ.",
+   "quãng đường vật đi trong 1 chu kì dao động.",
+   "quãng đường vật đi được trong nửa chu kì dao động."
+  ],
+  "e": [
+   "Biên độ A là khoảng cách lớn nhất từ vật đến vị trí cân bằng. Độ dài quỹ đạo là 2A, quãng đường trong một chu kì là 4A."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 1,
+  "n": 8,
+  "g": 0,
+  "a": "A",
+  "t": "Trong dao động điều hòa, đại lượng nào sau đây không có giá trị âm?",
+  "o": [
+   "Biên độ.",
+   "Pha ban đầu.",
+   "Li độ.",
+   "Pha dao động."
+  ],
+  "e": [
+   "Biên độ là độ lớn cực đại của li độ nên không âm. Li độ và pha có thể âm."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 1,
+  "n": 9,
+  "g": 0,
+  "a": "A",
+  "t": "Vật dao động điều hòa theo trục Ox. Phát biểu nào sau đây đúng?",
+  "o": [
+   "Quỹ đạo chuyển động của vật là một đoạn thẳng.",
+   "Lực kéo về tác dụng vào vật không đổi.",
+   "Quỹ đạo chuyển động của vật là một đường hình cos.",
+   "Li độ của vật tỉ lệ với thời gian dao động."
+  ],
+  "e": [
+   "Quỹ đạo là đoạn thẳng từ −A đến +A. Đường hình sin hoặc cos biểu diễn đồ thị li độ theo thời gian."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 1,
+  "n": 10,
+  "g": 0,
+  "a": "D",
+  "t": "Phương trình dao động điều hòa của một chất điểm có dạng x = A cos(ωt + φ). Độ dài quỹ đạo của dao động là",
+  "o": [
+   "A/2.",
+   "A.",
+   "4A.",
+   "2A."
+  ],
+  "e": [
+   "Hai biên có tọa độ −A và +A nên độ dài quỹ đạo là A − (−A) = 2A."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 11,
+  "g": 0,
+  "a": "A",
+  "t": "Một vật dao động điều hòa trên trục Ox quanh vị trí cân bằng O theo phương trình x = A cos(ωt + φ) với A &gt; 0, ω &gt; 0. Pha của dao động ở thời điểm t là",
+  "o": [
+   "ωt + φ.",
+   "ω.",
+   "φ.",
+   "ωt."
+  ],
+  "e": [
+   "Pha là toàn bộ đối số ωt + φ của hàm cosin. Riêng φ là pha tại t = 0."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 12,
+  "g": 0,
+  "a": "B",
+  "t": "Pha của dao động điều hòa được dùng để xác định",
+  "o": [
+   "chu kì dao động.",
+   "trạng thái dao động.",
+   "biên độ dao động.",
+   "tần số dao động."
+  ],
+  "e": [
+   "Với A và ω đã biết, pha xác định cả li độ và vận tốc của vật tại thời điểm xét."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 13,
+  "g": 0,
+  "a": "A",
+  "t": "Trong phương trình dao động điều hòa x = A cos(ωt + φ), radian (rad) là đơn vị của đại lượng nào?",
+  "o": [
+   "ωt + φ.",
+   "ω.",
+   "A.",
+   "T."
+  ],
+  "e": [
+   "Pha ωt + φ và pha ban đầu φ đo bằng radian. Tần số góc ω đo bằng rad/s."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 14,
+  "g": 0,
+  "a": "C",
+  "t": "Chu kì dao động trong dao động điều hòa là",
+  "o": [
+   "khoảng thời gian ngắn nhất để vật trở lại vị trí ban đầu.",
+   "số dao động toàn phần vật thực hiện được trong 1 s.",
+   "khoảng thời gian ngắn nhất để vật trở lại trạng thái ban đầu.",
+   "khoảng thời gian để vật đi từ bên này sang bên kia của quỹ đạo chuyển động."
+  ],
+  "e": [
+   "Sau một chu kì, vật trở lại cùng vị trí với cùng vận tốc. Chỉ trùng vị trí thì có thể vật đang đi ngược chiều."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 15,
+  "g": 0,
+  "a": "B",
+  "t": "Đối với dao động tuần hoàn, khoảng thời gian ngắn nhất để vật trở về trạng thái ban đầu được gọi là",
+  "o": [
+   "tần số dao động.",
+   "chu kì dao động.",
+   "tần số góc.",
+   "pha dao động."
+  ],
+  "e": [
+   "Theo định nghĩa, chu kì T là khoảng thời gian ngắn nhất để trạng thái dao động lặp lại."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 16,
+  "g": 0,
+  "a": "A",
+  "t": "Số dao động toàn phần mà vật thực hiện được trong một đơn vị thời gian là",
+  "o": [
+   "tần số.",
+   "chu kì.",
+   "tần số góc.",
+   "biên độ."
+  ],
+  "e": [
+   "Tần số f là số dao động toàn phần trong một giây, có đơn vị Hz."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 17,
+  "g": 0,
+  "a": "A",
+  "t": "Một vật dao động điều hòa trên trục Ox quanh vị trí cân bằng (VTCB) có phương trình x = A cos(ωt + π/2) (cm) thì gốc thời gian được chọn là",
+  "o": [
+   "lúc vật đi qua VTCB theo chiều âm.",
+   "lúc vật đi qua VTCB theo chiều dương.",
+   "lúc vật có li độ x = A.",
+   "lúc vật có li độ x = −A."
+  ],
+  "e": [
+   "Tại t = 0, x = A cos(π/2) = 0 và v = −ωA sin(π/2) = −ωA &lt; 0. Vật qua VTCB theo chiều âm."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 18,
+  "g": 0,
+  "a": "A",
+  "t": "Một vật dao động điều hòa theo phương trình x = A cos(ωt) thì gốc thời gian chọn lúc",
+  "o": [
+   "vật có li độ x = A.",
+   "vật có li độ x = −A.",
+   "vật đi qua VTCB theo chiều dương.",
+   "vật đi qua VTCB theo chiều âm."
+  ],
+  "e": [
+   "Thay t = 0 được x = A cos(0) = A. Vật ở biên dương."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 19,
+  "g": 0,
+  "a": "A",
+  "t": "Một vật dao động điều hòa với phương trình x = A cos(ωt + φ), tại thời điểm t = 0 thì li độ x = A. Pha ban đầu của dao động là",
+  "o": [
+   "0 rad.",
+   "π/4 rad.",
+   "π/2 rad.",
+   "π rad."
+  ],
+  "e": [
+   "Tại t = 0, A cos φ = A nên cos φ = 1. Trong các phương án, chỉ φ = 0 rad thỏa mãn."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 20,
+  "g": 0,
+  "a": "B",
+  "t": "Một chất điểm dao động trên trục Ox quanh vị trí cân bằng O theo phương trình x = 6 cos(ωt) (cm). Dao động của chất điểm có biên độ là",
+  "o": [
+   "3 cm.",
+   "6 cm.",
+   "12 cm.",
+   "2 cm."
+  ],
+  "e": [
+   "Hệ số dương trước hàm cosin là biên độ A = 6 cm."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 21,
+  "g": 0,
+  "a": "A",
+  "t": "Một vật dao động điều hòa theo phương trình x = 2 cos(4πt + π/3) (cm). Chu kì và tần số dao động của vật là",
+  "o": [
+   "T = 0,5 s và f = 2 Hz.",
+   "T = 2 s và f = 0,5 Hz.",
+   "T = 0,25 s và f = 4 Hz.",
+   "T = 4 s và f = 0,5 Hz."
+  ],
+  "e": [
+   "Từ ω = 4π rad/s suy ra T = 2π/ω = 0,5 s và f = 1/T = 2 Hz."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 22,
+  "g": 0,
+  "a": "A",
+  "t": "Một vật dao động điều hòa theo phương trình x = 4 cos(5πt − π/3) (cm). Biên độ dao động và pha ban đầu của vật là",
+  "o": [
+   "A = 4 cm và φ = −π/3 rad.",
+   "A = 4 cm và φ = 2π/3 rad.",
+   "A = 4 cm và φ = 4π/3 rad.",
+   "A = 4 cm và φ = π/3 rad."
+  ],
+  "e": [
+   "Đối chiếu với x = A cos(ωt + φ) được A = 4 cm và φ = −π/3 rad."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 23,
+  "g": 0,
+  "a": "D",
+  "t": "Quãng đường một vật đi được trong một chu kì dao động điều hòa là 32 cm. Biên độ dao động của vật là",
+  "o": [
+   "9 cm.",
+   "4 cm.",
+   "16 cm.",
+   "8 cm."
+  ],
+  "e": [
+   "Trong một chu kì, S = 4A = 32 cm nên A = 8 cm."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 2,
+  "n": 24,
+  "g": 1,
+  "a": "A",
+  "t": "Phương trình li độ của một vật dao động điều hòa trên trục Ox quanh vị trí cân bằng O có dạng x = A cos(ωt + φ). Phương trình vận tốc của vật là",
+  "o": [
+   "v = −ωA sin(ωt + φ).",
+   "v = ωA sin(ωt + φ).",
+   "v = ωA cos(ωt + φ).",
+   "v = −ωA cos(ωt + φ)."
+  ],
+  "e": [
+   "Lấy đạo hàm li độ theo thời gian được v = x′ = −ωA sin(ωt + φ)."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 25,
+  "g": 1,
+  "a": "B",
+  "t": "Một vật dao động điều hòa trên trục Ox quanh vị trí cân bằng O với phương trình x = A cos(ωt + φ). Tốc độ cực đại của chất điểm trong quá trình dao động bằng",
+  "o": [
+   "vₘₐₓ = Aω².",
+   "vₘₐₓ = Aω.",
+   "vₘₐₓ = A²ω.",
+   "vₘₐₓ = −Aω."
+  ],
+  "e": [
+   "Vì v = −ωA sin(ωt + φ), tốc độ lớn nhất bằng Aω khi vật qua vị trí cân bằng."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 26,
+  "g": 1,
+  "a": "A",
+  "t": "Đại lượng nào sau đây tăng gấp đôi khi biên độ của dao động điều hòa của vật tăng gấp đôi?",
+  "o": [
+   "Tốc độ cực đại.",
+   "Động năng của con lắc.",
+   "Cơ năng của con lắc.",
+   "Thế năng của con lắc."
+  ],
+  "e": [
+   "Khi ω không đổi, vₘₐₓ = ωA tỉ lệ thuận với A. Cơ năng tỉ lệ với A² nên tăng gấp bốn."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 27,
+  "g": 1,
+  "a": "A",
+  "t": "Trong dao động điều hòa của một vật thì vận tốc và li độ biến thiên cùng tần số và",
+  "o": [
+   "vuông pha với nhau.",
+   "cùng pha với nhau.",
+   "ngược pha với nhau.",
+   "lệch pha một lượng π/4."
+  ],
+  "e": [
+   "Vận tốc sớm pha π/2 so với li độ, tức hai đại lượng vuông pha."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 28,
+  "g": 1,
+  "a": "A",
+  "t": "Trong dao động điều hòa, vận tốc biến đổi điều hòa",
+  "o": [
+   "sớm pha π/2 so với li độ.",
+   "cùng pha với li độ.",
+   "ngược pha với li độ.",
+   "chậm pha π/2 so với li độ."
+  ],
+  "e": [
+   "Ta có v = −ωA sin(ωt + φ) = ωA cos(ωt + φ + π/2), nên v sớm pha π/2 so với x."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 29,
+  "g": 1,
+  "a": "A",
+  "t": "Phương trình li độ của một vật dao động điều hòa trên trục Ox quanh vị trí cân bằng O có dạng x = A cos(ωt + φ). Phương trình gia tốc của vật là",
+  "o": [
+   "a = −Aω² cos(ωt + φ).",
+   "a = Aω² cos(ωt + φ).",
+   "a = Aω² sin(ωt + φ).",
+   "a = −Aω² sin(ωt + φ)."
+  ],
+  "e": [
+   "Lấy đạo hàm hai lần theo thời gian được a = x″ = −Aω² cos(ωt + φ) = −ω²x."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 30,
+  "g": 1,
+  "a": "A",
+  "t": "Trong dao động điều hòa của một vật thì gia tốc và li độ biến thiên theo thời gian",
+  "o": [
+   "cùng tần số và ngược pha với nhau.",
+   "cùng tần số và lệch pha một lượng π/4.",
+   "cùng tần số và vuông pha với nhau.",
+   "cùng tần số và cùng pha với nhau."
+  ],
+  "e": [
+   "Vì a = −ω²x, gia tốc và li độ có cùng tần số, lệch pha π rad."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 31,
+  "g": 1,
+  "a": "D",
+  "t": "Trong dao động điều hòa, vận tốc và gia tốc biến thiên điều hòa theo thời gian và có cùng",
+  "o": [
+   "pha.",
+   "pha ban đầu.",
+   "biên độ.",
+   "tần số."
+  ],
+  "e": [
+   "Đạo hàm theo thời gian làm thay đổi biên độ và pha nhưng giữ nguyên tần số góc ω, nên v và a có cùng tần số."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 32,
+  "g": 1,
+  "a": "C",
+  "t": "Một vật dao động điều hòa theo phương trình x = 8 cos(4πt) (cm) (t tính bằng s). Tại thời điểm t = 2 s, vật có vận tốc",
+  "o": [
+   "−32π cm/s.",
+   "32π cm/s.",
+   "0 cm/s.",
+   "−16π cm/s."
+  ],
+  "e": [
+   "Vận tốc v = −32π sin(4πt). Tại t = 2 s, v = −32π sin(8π) = 0 cm/s."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 33,
+  "g": 1,
+  "a": "A",
+  "t": "Một vật dao động điều hòa trên trục Ox quanh vị trí cân bằng O có phương trình x = 2 cos(2πt − π/3) (cm). Lấy π² = 10, gia tốc của vật tại thời điểm t = 0,5 s là",
+  "o": [
+   "40 cm/s².",
+   "−40 cm/s².",
+   "0 cm/s².",
+   "±40 cm/s²."
+  ],
+  "e": [
+   "Tại t = 0,5 s, x = 2 cos(2π/3) = −1 cm. Do đó a = −ω²x = −(2π)² · (−1) = 40 cm/s²."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 34,
+  "g": 2,
+  "a": "B",
+  "t": "Cơ năng của một chất điểm dao động điều hòa tỉ lệ thuận với",
+  "o": [
+   "li độ của dao động.",
+   "bình phương biên độ dao động.",
+   "biên độ dao động.",
+   "chu kì dao động."
+  ],
+  "e": [
+   "Cơ năng W = ½mω²A² tỉ lệ thuận với A² khi m và ω không đổi."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 35,
+  "g": 2,
+  "a": "D",
+  "t": "Vật thực hiện dao động điều hòa thì đại lượng nào sau đây của nó thay đổi theo thời gian?",
+  "o": [
+   "Biên độ.",
+   "Cơ năng.",
+   "Tần số.",
+   "Động năng."
+  ],
+  "e": [
+   "Biên độ, tần số và cơ năng không đổi. Động năng Wđ = ½mv² biến thiên tuần hoàn do tốc độ thay đổi."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 36,
+  "g": 2,
+  "a": "A",
+  "t": "Trong dao động điều hòa thì tập hợp ba đại lượng nào sau đây không thay đổi theo thời gian?",
+  "o": [
+   "Biên độ, tần số góc, năng lượng toàn phần.",
+   "Biên độ, tần số góc, gia tốc.",
+   "Động năng, tần số, lực kéo về.",
+   "Lực kéo về, vận tốc, năng lượng toàn phần."
+  ],
+  "e": [
+   "Biên độ A và tần số góc ω là hằng số. Năng lượng toàn phần W = ½mω²A² cũng không đổi."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 3,
+  "n": 37,
+  "g": 2,
+  "a": "C",
+  "t": "Khi nói về một vật dao động điều hòa, phát biểu nào sau đây sai?",
+  "o": [
+   "Li độ của vật biến thiên điều hòa theo thời gian.",
+   "Vận tốc của vật biến thiên điều hòa theo thời gian.",
+   "Cơ năng của vật biến thiên tuần hoàn theo thời gian.",
+   "Động năng của vật biến thiên tuần hoàn theo thời gian."
+  ],
+  "e": [
+   "Trong dao động điều hòa, cơ năng được bảo toàn. Động năng và thế năng biến thiên tuần hoàn nhưng tổng của chúng không đổi."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 38,
+  "g": 2,
+  "a": "A",
+  "t": "Chọn câu sai. Năng lượng của một vật dao động điều hòa",
+  "o": [
+   "biến thiên tuần hoàn theo thời gian với chu kì T.",
+   "bằng thế năng của vật khi ở vị trí biên.",
+   "luôn luôn là một hằng số.",
+   "bằng động năng của vật khi qua vị trí cân bằng."
+  ],
+  "e": [
+   "Cơ năng được bảo toàn. Chỉ động năng và thế năng biến thiên tuần hoàn, với chu kì T/2."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 39,
+  "g": 2,
+  "a": "D",
+  "t": "Phát biểu nào sau đây sai? Cơ năng của vật dao động điều hòa",
+  "o": [
+   "bằng thế năng khi vật ở vị trí biên.",
+   "bằng động năng khi vật ở vị trí cân bằng.",
+   "bằng tổng động năng và thế năng tại mọi vị trí bất kì.",
+   "bằng động năng khi vật ở vị trí biên."
+  ],
+  "e": [
+   "Ở biên, v = 0 nên động năng bằng 0. Toàn bộ cơ năng lúc này là thế năng."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 40,
+  "g": 2,
+  "a": "B",
+  "t": "Một vật dao động điều hòa theo một trục cố định (mốc thế năng ở vị trí cân bằng) thì",
+  "o": [
+   "động năng của vật cực đại khi gia tốc của vật có độ lớn cực đại.",
+   "thế năng của vật cực đại khi vật ở vị trí biên.",
+   "khi vật đi từ vị trí cân bằng ra biên, vận tốc và gia tốc của vật luôn cùng dấu.",
+   "khi ở vị trí cân bằng, thế năng của vật bằng cơ năng."
+  ],
+  "e": [
+   "Tại biên, x = ±A nên thế năng Wₜ = ½kx² đạt cực đại và bằng cơ năng."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 41,
+  "g": 2,
+  "a": "D",
+  "t": "Khi vật dao động điều hòa đến vị trí biên, đại lượng nào sau đây có độ lớn cực đại?",
+  "o": [
+   "Li độ và vận tốc.",
+   "Gia tốc và động năng.",
+   "Vận tốc và thế năng.",
+   "Thế năng và li độ."
+  ],
+  "e": [
+   "Ở biên, độ lớn li độ bằng A và thế năng cực đại. Vận tốc và động năng đều bằng 0."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 42,
+  "g": 2,
+  "a": "B",
+  "t": "Điều nào sau đây là đúng khi nói về động năng và thế năng của một vật dao động điều hòa?",
+  "o": [
+   "Động năng bằng không và thế năng cực đại khi vật ở vị trí cân bằng.",
+   "Động năng giảm, thế năng tăng khi vật đi từ vị trí cân bằng đến vị trí biên.",
+   "Động năng giảm, thế năng tăng khi vật đi từ vị trí biên đến vị trí cân bằng.",
+   "Động năng tăng, thế năng giảm khi vật đi từ vị trí cân bằng đến vị trí biên."
+  ],
+  "e": [
+   "Từ vị trí cân bằng ra biên, tốc độ giảm và độ lớn li độ tăng nên động năng giảm, thế năng tăng."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 43,
+  "g": 2,
+  "a": "B",
+  "t": "Một vật dao động điều hòa theo chu kì T. Trong quá trình dao động, thế năng dao động có giá trị",
+  "o": [
+   "không đổi.",
+   "biến thiên tuần hoàn theo chu kì T/2.",
+   "biến thiên tuần hoàn theo chu kì T.",
+   "tăng theo thời gian."
+  ],
+  "e": [
+   "Thế năng tỉ lệ với x². Sau nửa chu kì, x đổi dấu nhưng x² lặp lại nên chu kì của thế năng là T/2."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 44,
+  "g": 2,
+  "a": "B",
+  "t": "Một vật dao động điều hòa theo thời gian có phương trình x = A cos(ωt + φ) thì động năng và thế năng cũng dao động tuần hoàn với tần số góc",
+  "o": [
+   "ω′ = ω.",
+   "ω′ = 2ω.",
+   "ω′ = ω/2.",
+   "ω′ = 4ω."
+  ],
+  "e": [
+   "Động năng và thế năng tỉ lệ với sin²(ωt + φ) và cos²(ωt + φ). Hạ bậc cho tần số góc ω′ = 2ω."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 45,
+  "g": 2,
+  "a": "D",
+  "t": "Một con lắc lò xo dao động điều hòa với tần số f₁. Động năng của con lắc biến thiên tuần hoàn theo thời gian với tần số f₂ bằng",
+  "o": [
+   "f₁.",
+   "f₁/2.",
+   "4f₁.",
+   "2f₁."
+  ],
+  "e": [
+   "Động năng lặp lại hai lần trong mỗi chu kì dao động nên f₂ = 2f₁."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 46,
+  "g": 2,
+  "a": "C",
+  "t": "Một vật nhỏ thực hiện dao động điều hòa theo phương trình x = 10 cos(4πt + π/2) (cm) với t tính bằng giây. Động năng của vật đó biến thiên với chu kì bằng",
+  "o": [
+   "0,50 s.",
+   "1,50 s.",
+   "0,25 s.",
+   "1,00 s."
+  ],
+  "e": [
+   "Chu kì dao động T = 2π/(4π) = 0,50 s. Chu kì của động năng T′ = T/2 = 0,25 s."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 47,
+  "g": 2,
+  "a": "A",
+  "t": "Tỉ số thế năng và cơ năng của một vật dao động điều hòa tại thời điểm tốc độ của vật bằng 25% tốc độ cực đại là",
+  "o": [
+   "15/16.",
+   "1/16.",
+   "1/4.",
+   "3/4."
+  ],
+  "e": [
+   "Tỉ số động năng và cơ năng bằng (v/vₘₐₓ)² = (1/4)² = 1/16. Vậy Wₜ/W = 1 − 1/16 = 15/16."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 48,
+  "g": 3,
+  "a": "A",
+  "t": "Dao động có biên độ giảm dần theo thời gian được gọi là dao động",
+  "o": [
+   "tắt dần.",
+   "điều hòa.",
+   "tự do.",
+   "cưỡng bức."
+  ],
+  "e": [
+   "Biên độ giảm dần theo thời gian là dấu hiệu nhận biết dao động tắt dần."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 49,
+  "g": 3,
+  "a": "A",
+  "t": "Khi nói về dao động tắt dần của một vật, phát biểu nào sau đây đúng?",
+  "o": [
+   "Biên độ dao động giảm dần theo thời gian.",
+   "Li độ của vật luôn giảm dần theo thời gian.",
+   "Gia tốc của vật luôn giảm dần theo thời gian.",
+   "Vận tốc của vật luôn giảm dần theo thời gian."
+  ],
+  "e": [
+   "Lực cản làm giảm cơ năng và biên độ. Li độ, vận tốc và gia tốc vẫn thay đổi theo từng chiều chuyển động."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 50,
+  "g": 3,
+  "a": "D",
+  "t": "Nguyên nhân gây ra dao động tắt dần của con lắc đơn trong không khí là do",
+  "o": [
+   "lực căng dây treo.",
+   "dây treo có khối lượng đáng kể.",
+   "trọng lực tác dụng lên vật.",
+   "lực cản môi trường."
+  ],
+  "e": [
+   "Lực cản không khí sinh công âm làm tiêu hao cơ năng của con lắc."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 4,
+  "n": 51,
+  "g": 3,
+  "a": "B",
+  "t": "Khi chế tạo giảm xóc của ô tô, xe máy để dập tắt nhanh dao động của khung xe khi qua đường gồ ghề, người ta đã ứng dụng hiện tượng nào sau đây?",
+  "o": [
+   "Cộng hưởng cơ.",
+   "Dao động tắt dần.",
+   "Dao động duy trì.",
+   "Giao thoa sóng cơ."
+  ],
+  "e": [
+   "Bộ giảm xóc làm tiêu hao cơ năng để khung xe nhanh chóng ổn định sau khi qua chỗ xóc."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 52,
+  "g": 3,
+  "a": "A",
+  "t": "Chọn câu sai khi nói về dao động tắt dần.",
+  "o": [
+   "Dao động tắt dần luôn luôn có hại, nên người ta phải tìm mọi cách để khắc phục dao động này.",
+   "Lực cản môi trường hay lực ma sát luôn sinh công âm.",
+   "Biên độ hay năng lượng dao động giảm dần theo thời gian.",
+   "Dao động tắt dần càng chậm nếu năng lượng ban đầu truyền cho hệ dao động càng lớn và hệ số lực cản môi trường càng nhỏ."
+  ],
+  "e": [
+   "Dao động tắt dần có thể gây bất lợi cho con lắc đồng hồ nhưng lại có ích trong bộ giảm xóc và cơ cấu đóng cửa tự động."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 53,
+  "g": 3,
+  "a": "A",
+  "t": "Phát biểu nào sau đây là sai khi nói về dao động tắt dần?",
+  "o": [
+   "Tần số của dao động càng lớn thì dao động tắt dần càng chậm.",
+   "Cơ năng của dao động giảm dần.",
+   "Biên độ của dao động giảm dần.",
+   "Lực cản càng lớn thì sự tắt dần càng nhanh."
+  ],
+  "e": [
+   "Mức độ tắt dần phụ thuộc vào lực cản và đặc tính của hệ. Không thể chỉ dựa vào tần số lớn để kết luận dao động tắt chậm."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 54,
+  "g": 3,
+  "a": "A",
+  "t": "Mỗi khi xe buýt đến bến, xe chỉ tạm dừng nên không tắt máy. Hành khách trên xe nhận thấy thân xe dao động, dao động này là",
+  "o": [
+   "dao động cưỡng bức.",
+   "dao động điều hòa.",
+   "dao động tắt dần.",
+   "dao động riêng."
+  ],
+  "e": [
+   "Động cơ đang chạy tác dụng lực tuần hoàn lên thân xe, gây dao động cưỡng bức."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 55,
+  "g": 3,
+  "a": "A",
+  "t": "Chọn phát biểu đúng khi nói về dao động cưỡng bức.",
+  "o": [
+   "Tần số của dao động cưỡng bức là tần số của ngoại lực cưỡng bức tuần hoàn.",
+   "Tần số của dao động cưỡng bức là tần số riêng của hệ.",
+   "Biên độ của dao động cưỡng bức là biên độ của ngoại lực cưỡng bức tuần hoàn.",
+   "Biên độ của dao động cưỡng bức chỉ phụ thuộc vào tần số của ngoại lực tuần hoàn."
+  ],
+  "e": [
+   "Ở giai đoạn ổn định, vật dao động với tần số của ngoại lực tuần hoàn."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 56,
+  "g": 3,
+  "a": "C",
+  "t": "Biên độ dao động cưỡng bức không phụ thuộc vào",
+  "o": [
+   "biên độ ngoại lực tuần hoàn.",
+   "tần số ngoại lực tuần hoàn.",
+   "pha ban đầu của ngoại lực tuần hoàn.",
+   "tần số dao động riêng."
+  ],
+  "e": [
+   "Ở trạng thái ổn định, biên độ phụ thuộc vào độ lớn ngoại lực, lực cản, tần số ngoại lực và tần số riêng, không phụ thuộc vào pha ban đầu của ngoại lực."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 57,
+  "g": 3,
+  "a": "B",
+  "t": "Khi nói về dao động cơ của một vật, phát biểu nào sau đây sai?",
+  "o": [
+   "Dao động duy trì có chu kì bằng chu kì dao động riêng của hệ.",
+   "Biên độ của dao động cưỡng bức không phụ thuộc vào tần số của ngoại lực cưỡng bức.",
+   "Dao động tắt dần càng nhanh khi độ lớn của lực cản môi trường càng lớn.",
+   "Dao động cưỡng bức có tần số bằng tần số của ngoại lực cưỡng bức."
+  ],
+  "e": [
+   "Khi tần số ngoại lực tiến gần tần số riêng, biên độ cưỡng bức có thể tăng mạnh. Do đó tần số ngoại lực ảnh hưởng đến biên độ."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 58,
+  "g": 3,
+  "a": "A",
+  "t": "Khi nói về dao động cơ, phát biểu nào sau đây sai?",
+  "o": [
+   "Dao động cưỡng bức có biên độ không phụ thuộc vào biên độ của lực cưỡng bức.",
+   "Dao động cưỡng bức có biên độ không đổi và có tần số bằng tần số của lực cưỡng bức.",
+   "Dao động tắt dần có biên độ giảm dần theo thời gian.",
+   "Dao động của con lắc đồng hồ là dao động duy trì."
+  ],
+  "e": [
+   "Khi các điều kiện khác giữ nguyên, biên độ dao động cưỡng bức tỉ lệ thuận với biên độ ngoại lực."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 59,
+  "g": 3,
+  "a": "D",
+  "t": "Phát biểu nào sau đây là sai khi nói về dao động cơ học?",
+  "o": [
+   "Dao động tắt dần có biên độ giảm dần theo thời gian.",
+   "Khi tần số của ngoại lực cưỡng bức bằng tần số dao động riêng của hệ dao động thì xảy ra cộng hưởng.",
+   "Tần số của dao động cưỡng bức bằng tần số của ngoại lực cưỡng bức.",
+   "Dao động tắt dần có cơ năng không đổi theo thời gian."
+  ],
+  "e": [
+   "Lực cản sinh công âm làm hao hụt cơ năng nên cơ năng của dao động tắt dần giảm theo thời gian."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 60,
+  "g": 3,
+  "a": "D",
+  "t": "Hiện tượng cộng hưởng xảy ra khi",
+  "o": [
+   "tần số dao động bằng tần số riêng của hệ.",
+   "tần số của lực cưỡng bức lớn hơn tần số riêng của hệ.",
+   "tần số của lực cưỡng bức nhỏ hơn tần số riêng của hệ.",
+   "tần số của lực cưỡng bức bằng tần số riêng của hệ."
+  ],
+  "e": [
+   "Điều kiện cộng hưởng cơ trong mô hình đang xét là f = f₀, với f là tần số ngoại lực. Phương án A không nêu tác dụng của ngoại lực."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 61,
+  "g": 3,
+  "a": "A",
+  "t": "Khi xảy ra hiện tượng cộng hưởng cơ thì vật tiếp tục dao động",
+  "o": [
+   "với tần số bằng tần số dao động riêng.",
+   "mà không chịu ngoại lực tác dụng.",
+   "với tần số lớn hơn tần số dao động riêng.",
+   "với tần số nhỏ hơn tần số dao động riêng."
+  ],
+  "e": [
+   "Khi cộng hưởng, tần số dao động cưỡng bức bằng tần số ngoại lực và bằng tần số riêng của hệ."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 62,
+  "g": 3,
+  "a": "A",
+  "t": "Câu chuyện về một giọng hát opera cao và khỏe có thể làm vỡ cái cốc uống rượu có thể giải thích do hiện tượng",
+  "o": [
+   "cộng hưởng cơ.",
+   "giao thoa sóng.",
+   "sóng dừng.",
+   "phản xạ sóng."
+  ],
+  "e": [
+   "Khi tần số âm trùng với tần số riêng của cốc, biên độ dao động của thành cốc có thể tăng đủ lớn để làm vỡ cốc."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 63,
+  "g": 3,
+  "a": "D",
+  "t": "Một người xách một xô nước đi trên đường, mỗi bước đi được 50 cm. Chu kì dao động riêng của nước trong xô là 2 s. Nước trong xô sóng sánh mạnh nhất khi người đó đi với vận tốc",
+  "o": [
+   "75 cm/s.",
+   "100 cm/s.",
+   "50 cm/s.",
+   "25 cm/s."
+  ],
+  "e": [
+   "Nước sóng sánh mạnh nhất khi cộng hưởng. Một bước mất 2 s nên v = 50/2 = 25 cm/s."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 5,
+  "n": 1,
+  "g": 4,
+  "a": "ĐSSĐ",
+  "t": "Cho các phát biểu dưới đây, đâu là phát biểu đúng, sai?",
+  "o": [
+   "Chuyển động qua lại quanh vị trí cân bằng là dao động cơ.",
+   "Dao động cơ của một vật luôn là dao động tuần hoàn.",
+   "Dao động cơ là dao động tuần hoàn khi sau những khoảng thời gian không bằng nhau, vật trở lại vị trí cũ theo hướng cũ.",
+   "Dao động tuần hoàn cơ bản nhất là dao động điều hòa."
+  ],
+  "e": [
+   "Dao động cơ là chuyển động qua lại quanh vị trí cân bằng.",
+   "Dao động tắt dần không lặp lại nguyên trạng sau mỗi chu kì.",
+   "Trạng thái phải lặp lại sau những khoảng thời gian bằng nhau.",
+   "Dao động điều hòa là dạng dao động tuần hoàn cơ bản với li độ là hàm sin hoặc cos theo thời gian."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 6,
+  "n": 2,
+  "g": 4,
+  "a": "ĐĐSĐ",
+  "t": "Một vật dao động điều hòa có phương trình x = 5 cos(4πt + π/2) (cm). Mỗi nhận định dưới đây là đúng hay sai?",
+  "o": [
+   "Biên độ của dao động điều hòa là 5 cm.",
+   "Tần số góc của dao động điều hòa là 4π rad/s.",
+   "Pha của dao động điều hòa là π/2 rad.",
+   "Tốc độ cực đại của dao động điều hòa trên là 20π cm/s."
+  ],
+  "e": [
+   "Hệ số trước hàm cos là A = 5 cm.",
+   "Hệ số của t trong pha là ω = 4π rad/s.",
+   "Pha tại t là 4πt + π/2 rad. Giá trị π/2 rad chỉ là pha ban đầu.",
+   "Tốc độ cực đại bằng ωA = 4π × 5 = 20π cm/s."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 6,
+  "n": 3,
+  "g": 4,
+  "a": "SĐSĐ",
+  "t": "Gia tốc của một chất điểm dao động điều hòa biến thiên như thế nào so với li độ?",
+  "o": [
+   "Cùng tần số và cùng pha với li độ.",
+   "Cùng tần số với li độ.",
+   "Khác tần số với li độ.",
+   "Ngược pha với li độ."
+  ],
+  "e": [
+   "a = −ω²x nên a và x trái dấu khi x ≠ 0, không cùng pha.",
+   "Nhân li độ với hằng số −ω² không làm thay đổi tần số.",
+   "Cả a và x đều có tần số f = ω/(2π).",
+   "Dấu âm trong a = −ω²x cho biết hai đại lượng lệch pha π rad."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 6,
+  "n": 4,
+  "g": 4,
+  "a": "ĐSSĐ",
+  "t": "Đồ thị li độ dao động của một vật như hình vẽ. Kết luận nào đúng, sai?",
+  "o": [
+   "Tần số dao động của vật là f = 2,5 Hz.",
+   "Chu kì dao động của vật là T = 0,2 s.",
+   "Tại thời điểm t = 0,2 s, động năng của vật đạt cực tiểu và bằng 0.",
+   "Biên độ dao động của vật là A = 2 cm."
+  ],
+  "e": [
+   "Hai lần liên tiếp qua vị trí cân bằng cùng chiều cách nhau 0,4 s nên f = 1/0,4 = 2,5 Hz.",
+   "Khoảng 0,2 s giữa hai lần qua vị trí cân bằng ngược chiều là nửa chu kì. T = 0,4 s.",
+   "Tại t = 0,2 s, x = 0 nên tốc độ và động năng đều cực đại.",
+   "Đồ thị có hai biên x = ±2 cm nên A = 2 cm."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 6,
+  "n": 5,
+  "g": 4,
+  "a": "ĐĐĐS",
+  "t": "Một vật nhỏ có khối lượng 200 g dao động điều hòa với phương trình x = 4 cos(10t) (cm).",
+  "o": [
+   "Quãng đường vật đi được trong một chu kì là 16 cm.",
+   "Trong quá trình vật dao động điều hòa, động năng và thế năng của vật biến thiên tuần hoàn cùng tần số theo thời gian và cơ năng luôn được bảo toàn.",
+   "Cơ năng của vật dao động là 0,016 J.",
+   "Tại vị trí động năng của vật bằng thế năng của nó thì vật có li độ x = ±2 cm."
+  ],
+  "e": [
+   "Một chu kì vật đi quãng đường 4A = 4 × 4 = 16 cm.",
+   "Động năng và thế năng biến thiên với cùng tần số 2f. Tổng của chúng không đổi.",
+   "Đổi m = 0,2 kg và A = 0,04 m. Cơ năng W = ½mω²A² = 0,5 × 0,2 × 10² × 0,04² = 0,016 J.",
+   "Khi hai dạng năng lượng bằng nhau, x²/A² = 1/2 nên x = ±A/√2 = ±2√2 cm."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 6,
+  "n": 6,
+  "g": 4,
+  "a": "ĐSĐS",
+  "t": "Khi nói về một vật dao động điều hòa với biên độ A và tần số f, trong những phát biểu dưới đây, đâu là phát biểu đúng, đâu là phát biểu sai?",
+  "o": [
+   "Cơ năng bằng thế năng tại thời điểm vật ở biên.",
+   "Cơ năng tỉ lệ thuận với biên độ dao động.",
+   "Khi vật đi từ biên về vị trí cân bằng, thế năng giảm, động năng tăng.",
+   "Khi vật đi từ vị trí cân bằng ra biên, thế năng giảm, động năng tăng."
+  ],
+  "e": [
+   "Ở biên, vận tốc bằng 0 nên động năng bằng 0 và thế năng bằng cơ năng.",
+   "Với m và f cố định, W = ½mω²A² tỉ lệ thuận với bình phương biên độ.",
+   "Về vị trí cân bằng, độ lớn li độ giảm, tốc độ tăng.",
+   "Ra biên, độ lớn li độ tăng nên thế năng tăng và động năng giảm."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 6,
+  "n": 7,
+  "g": 4,
+  "a": "ĐSSĐ",
+  "t": "Khi nói về dao động tắt dần, phát biểu nào dưới đây là đúng, là sai?",
+  "o": [
+   "Biên độ giảm dần theo thời gian.",
+   "Cơ năng dao động không thay đổi.",
+   "Tác dụng của lực cản môi trường là nguyên nhân phụ làm cho dao động tắt dần.",
+   "Sự tắt dần của dao động diễn ra nhanh hay chậm phụ thuộc vào cơ năng ban đầu của dao động và lực cản của môi trường."
+  ],
+  "e": [
+   "Biên độ giảm dần là đặc trưng của dao động tắt dần.",
+   "Lực cản làm hao hụt cơ năng theo thời gian.",
+   "Trong mô hình của đề, lực cản môi trường là nguyên nhân chính làm tiêu hao cơ năng.",
+   "Với cùng ngưỡng dừng quan sát, thời gian đến ngưỡng phụ thuộc vào cơ năng ban đầu và lực cản của môi trường."
+  ]
+ },
+ {
+  "c": 0,
+  "p": 6,
+  "n": 8,
+  "g": 4,
+  "a": "SĐSĐ",
+  "t": "Một cây cầu treo được thiết kế để dao động tự nhiên với tần số riêng là 2 Hz.",
+  "o": [
+   "Khi có người bước đi với tần số là 1 Hz, cây cầu dao động với biên độ lớn nhất.",
+   "Dao động của cây cầu treo là dao động cưỡng bức nếu nó chịu tác dụng của ngoại lực biến đổi tuần hoàn.",
+   "Khi có người bước đi trên đó, cây cầu luôn xảy ra hiện tượng cộng hưởng.",
+   "Chu kì dao động riêng của cầu có giá trị Tᵣ = 0,5 s."
+  ],
+  "e": [
+   "Theo mô hình của đề, cộng hưởng xảy ra ở tần số kích thích 2 Hz, khác 1 Hz.",
+   "Ngoại lực biến đổi tuần hoàn gây ra dao động cưỡng bức của cầu.",
+   "Cần có tần số kích thích trùng tần số riêng để xảy ra cộng hưởng theo mô hình đang xét.",
+   "Chu kì riêng Tᵣ = 1/f₀ = 1/2 = 0,5 s."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 1,
+  "g": 5,
+  "a": "A",
+  "t": "Theo định nghĩa, sóng cơ là",
+  "o": [
+   "những dao động cơ lan truyền trong môi trường đàn hồi.",
+   "sự truyền chuyển động cơ trong không khí.",
+   "chuyển động tương đối của vật này so với vật khác.",
+   "sự co dãn tuần hoàn giữa các phần tử môi trường."
+  ],
+  "e": [
+   "Sóng cơ là dao động cơ lan truyền trong môi trường vật chất đàn hồi như chất rắn, chất lỏng hoặc chất khí."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 2,
+  "g": 5,
+  "a": "A",
+  "t": "Quãng đường sóng truyền đi được trong một chu kì gọi là",
+  "o": [
+   "bước sóng.",
+   "tần số sóng.",
+   "cường độ sóng.",
+   "tốc độ truyền sóng."
+  ],
+  "e": [
+   "Trong thời gian T, sóng truyền được một bước sóng λ = vT = v/f."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 3,
+  "g": 5,
+  "a": "A",
+  "t": "Khoảng cách giữa hai điểm trên cùng một phương truyền sóng gần nhau nhất và dao động cùng pha với nhau gọi là",
+  "o": [
+   "bước sóng.",
+   "chu kì.",
+   "vận tốc truyền sóng.",
+   "độ lệch pha."
+  ],
+  "e": [
+   "Hai điểm cùng pha cách nhau một số nguyên lần λ trên phương truyền sóng. Khoảng cách nhỏ nhất giữa hai điểm phân biệt là λ."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 4,
+  "g": 5,
+  "a": "A",
+  "t": "Trong sóng cơ, sóng dọc truyền được trong các môi trường",
+  "o": [
+   "rắn, lỏng và khí.",
+   "rắn, lỏng và chân không.",
+   "rắn, khí và chân không.",
+   "lỏng, khí và chân không."
+  ],
+  "e": [
+   "Sóng dọc truyền được trong cả ba môi trường vật chất. Chân không không có phần tử vật chất để truyền dao động cơ."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 5,
+  "g": 5,
+  "a": "A",
+  "t": "Trong sóng cơ, sóng ngang truyền được trong các môi trường nào sau đây?",
+  "o": [
+   "Chất rắn và bề mặt chất lỏng.",
+   "Chất rắn, chất lỏng và chất khí.",
+   "Chất lỏng, chất khí và chân không.",
+   "Chỉ truyền được trong chất khí."
+  ],
+  "e": [
+   "Chất rắn có lực đàn hồi khi biến dạng lệch. Trên mặt chất lỏng, trọng lực và sức căng bề mặt cũng tạo lực phục hồi cho dao động theo phương thẳng đứng."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 6,
+  "g": 5,
+  "a": "B",
+  "t": "Khi nói về sóng cơ, phát biểu nào dưới đây là sai?",
+  "o": [
+   "Sóng cơ không truyền được trong chân không.",
+   "Khi sóng truyền đi, các phần tử vật chất nơi sóng truyền qua cũng truyền đi theo sóng.",
+   "Sóng ngang là sóng mà phương dao động của các phần tử vật chất nơi sóng truyền qua vuông góc với phương truyền sóng.",
+   "Sóng dọc là sóng mà phương dao động của các phần tử vật chất nơi sóng truyền qua trùng với phương truyền sóng."
+  ],
+  "e": [
+   "Các phần tử chỉ dao động quanh vị trí cân bằng. Sóng mang năng lượng đi nhưng không kéo các phần tử đi theo."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 7,
+  "g": 5,
+  "a": "C",
+  "t": "Tìm phát biểu sai về bước sóng và độ lệch pha trong sóng cơ.",
+  "o": [
+   "Bước sóng là khoảng truyền của sóng trong thời gian một chu kì T.",
+   "Những điểm cách nhau một số lẻ lần nửa bước sóng trên cùng phương truyền sóng thì dao động ngược pha.",
+   "Những điểm cách nhau một số nguyên lần nửa bước sóng trên cùng phương truyền thì dao động cùng pha.",
+   "Bước sóng là khoảng cách giữa hai điểm trên cùng phương truyền gần nhau nhất và dao động cùng pha."
+  ],
+  "e": [
+   "Với d = kλ, hai điểm cùng pha. Nếu d = (2k + 1)λ/2 thì chúng ngược pha, nên không phải mọi bội nguyên của λ/2 đều cho dao động cùng pha."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 8,
+  "g": 6,
+  "a": "A",
+  "t": "Sóng điện từ là",
+  "o": [
+   "dao động điện từ lan truyền trong không gian theo thời gian.",
+   "điện tích lan truyền trong không gian theo thời gian.",
+   "loại sóng có một trong hai thành phần là điện trường hoặc từ trường.",
+   "loại sóng chỉ truyền được trong môi trường đàn hồi (vật chất)."
+  ],
+  "e": [
+   "Sóng điện từ là sự lan truyền của điện từ trường biến thiên trong không gian theo thời gian."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 9,
+  "g": 6,
+  "a": "A",
+  "t": "Sóng điện từ",
+  "o": [
+   "luôn là sóng ngang.",
+   "luôn là sóng dọc.",
+   "là sóng dọc hoặc sóng ngang.",
+   "là sóng dừng."
+  ],
+  "e": [
+   "Trong sóng điện từ phẳng, vectơ điện trường và vectơ cảm ứng từ vuông góc với nhau và cùng vuông góc với phương truyền sóng."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 10,
+  "g": 6,
+  "a": "D",
+  "t": "Phát biểu nào sau đây là đúng?",
+  "o": [
+   "Vận tốc truyền của sóng điện từ bằng 3 · 10⁸ m/s, không phụ thuộc vào môi trường truyền sóng.",
+   "Cũng giống như sóng âm, sóng điện từ có thể là sóng ngang hoặc là sóng dọc.",
+   "Sóng điện từ chỉ lan truyền được trong môi trường vật chất.",
+   "Sóng điện từ luôn là sóng ngang và lan truyền được cả trong môi trường vật chất và môi trường chân không."
+  ],
+  "e": [
+   "Sóng điện từ truyền trong chân không với c ≈ 3 · 10⁸ m/s. Trong môi trường có chiết suất n, tốc độ truyền là v = c/n."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 11,
+  "g": 6,
+  "a": "C",
+  "t": "Phát biểu nào sau đây về tính chất của sóng điện từ là không đúng?",
+  "o": [
+   "Sóng điện từ mang năng lượng.",
+   "Sóng điện từ có thể phản xạ, khúc xạ, giao thoa.",
+   "Sóng điện từ không truyền được trong chân không.",
+   "Sóng điện từ là sóng ngang."
+  ],
+  "e": [
+   "Ánh sáng Mặt Trời truyền đến Trái Đất qua khoảng chân không giữa hai thiên thể. Đây là một ví dụ về sự truyền sóng điện từ."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 7,
+  "n": 12,
+  "g": 6,
+  "a": "D",
+  "t": "Sóng điện từ và sóng cơ học KHÔNG có chung tính chất nào dưới đây?",
+  "o": [
+   "Phản xạ.",
+   "Khúc xạ.",
+   "Mang năng lượng.",
+   "Truyền được trong chân không."
+  ],
+  "e": [
+   "Cả hai đều có thể phản xạ, khúc xạ và mang năng lượng. Chỉ sóng điện từ truyền được trong chân không."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 13,
+  "g": 6,
+  "a": "A",
+  "t": "Điểm chung của sóng trên mặt nước và sóng vô tuyến là",
+  "o": [
+   "sóng ngang.",
+   "nhìn thấy được.",
+   "tốc độ như nhau.",
+   "sóng dọc."
+  ],
+  "e": [
+   "Theo mô hình trong đề, phần tử mặt nước dao động lên xuống, vuông góc với hướng truyền. Sóng vô tuyến cũng là sóng ngang."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 14,
+  "g": 6,
+  "a": "A",
+  "t": "Khi ánh sáng truyền từ không khí vào nước thì",
+  "o": [
+   "bước sóng của ánh sáng giảm.",
+   "bước sóng của ánh sáng tăng.",
+   "tần số của ánh sáng tăng.",
+   "tần số của ánh sáng giảm."
+  ],
+  "e": [
+   "Tần số f không đổi khi ánh sáng qua mặt phân cách. Chiết suất nước lớn hơn nên v = c/n giảm, kéo theo λ = v/f giảm."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 15,
+  "g": 6,
+  "a": "C",
+  "t": "Trong các sóng điện từ sau đây, sóng nào có bước sóng ngắn nhất?",
+  "o": [
+   "Tia hồng ngoại.",
+   "Sóng vô tuyến.",
+   "Tia tử ngoại.",
+   "Ánh sáng nhìn thấy."
+  ],
+  "e": [
+   "Bước sóng giảm dần theo thứ tự sóng vô tuyến, hồng ngoại, ánh sáng nhìn thấy, tử ngoại."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 16,
+  "g": 6,
+  "a": "A",
+  "t": "Trong các loại tia sau, tia nào có tần số nhỏ nhất?",
+  "o": [
+   "Tia hồng ngoại.",
+   "Tia đơn sắc lục.",
+   "Tia tử ngoại.",
+   "Tia Rơn-ghen (tia X)."
+  ],
+  "e": [
+   "Trong chân không, f = c/λ. Tia hồng ngoại có bước sóng dài nhất trong bốn lựa chọn nên có tần số nhỏ nhất."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 17,
+  "g": 6,
+  "a": "A",
+  "t": "Sắp xếp nào sau đây là đúng theo thứ tự bước sóng của sóng điện từ tăng dần?",
+  "o": [
+   "Tia gamma, tia X, tia tử ngoại, ánh sáng nhìn thấy, tia hồng ngoại, sóng vô tuyến.",
+   "Sóng vô tuyến, tia hồng ngoại, ánh sáng nhìn thấy, tia tử ngoại, tia X, tia gamma.",
+   "Tia gamma, tia tử ngoại, tia X, ánh sáng nhìn thấy, tia hồng ngoại, sóng vô tuyến.",
+   "Ánh sáng nhìn thấy, tia tử ngoại, tia hồng ngoại, ánh sáng nhìn thấy, sóng vô tuyến."
+  ],
+  "e": [
+   "Bước sóng tăng khi tần số giảm. Từ phía bước sóng ngắn, thứ tự là gamma → X → tử ngoại → ánh sáng nhìn thấy → hồng ngoại → vô tuyến."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 18,
+  "g": 6,
+  "a": "C",
+  "t": "Khi nói về tia hồng ngoại, phát biểu nào sau đây sai?",
+  "o": [
+   "Tia hồng ngoại có khả năng gây một số phản ứng hóa học.",
+   "Tính chất nổi bật của tia hồng ngoại là tác dụng nhiệt.",
+   "Tia hồng ngoại có bước sóng nhỏ hơn bước sóng của tia X.",
+   "Bản chất của tia hồng ngoại là sóng điện từ."
+  ],
+  "e": [
+   "Tia hồng ngoại có bước sóng dài hơn ánh sáng đỏ, còn tia X có bước sóng ngắn hơn tia tử ngoại. Vì thế λ hồng ngoại lớn hơn λ tia X."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 19,
+  "g": 6,
+  "a": "A",
+  "t": "Tia Rơn-ghen (tia X) có",
+  "o": [
+   "cùng bản chất với tia tử ngoại.",
+   "tần số nhỏ hơn tần số của tia hồng ngoại.",
+   "cùng bản chất với sóng âm.",
+   "điện tích âm nên nó bị lệch trong điện trường và từ trường."
+  ],
+  "e": [
+   "Tia X và tia tử ngoại đều là sóng điện từ. Tia X không mang điện và có tần số lớn hơn tia hồng ngoại."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 20,
+  "g": 6,
+  "a": "B",
+  "t": "Trong y học, bức xạ điện từ nào sau đây thường được sử dụng để chụp chiếu xương (chẩn đoán gãy xương) nhờ khả năng đâm xuyên mạnh qua mô mềm nhưng bị xương hấp thụ mạnh?",
+  "o": [
+   "Tia hồng ngoại.",
+   "Tia Rơn-ghen (tia X).",
+   "Ánh sáng đỏ.",
+   "Sóng vi ba."
+  ],
+  "e": [
+   "Mô mềm cho tia X đi qua nhiều hơn xương. Sự khác biệt này tạo độ tương phản để thấy xương trên ảnh X-quang."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 21,
+  "g": 7,
+  "a": "C",
+  "t": "Điều kiện để hai sóng cơ giao thoa được với nhau là hai sóng phải xuất phát từ hai nguồn dao động",
+  "o": [
+   "cùng pha ban đầu, cùng biên độ và có tần số không thay đổi theo thời gian.",
+   "cùng biên độ và có cùng tần số không thay đổi theo thời gian.",
+   "cùng phương, cùng tần số và có hiệu số pha không thay đổi theo thời gian.",
+   "cùng tần số, cùng phương và biên độ không thay đổi theo thời gian."
+  ],
+  "e": [
+   "Muốn tạo hệ cực đại và cực tiểu ổn định, hai nguồn phải kết hợp, tức dao động cùng phương, cùng tần số và có độ lệch pha không đổi."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 22,
+  "g": 7,
+  "a": "A",
+  "t": "Trong hiện tượng giao thoa hai sóng trên mặt nước, hai sóng kết hợp là hai sóng có",
+  "o": [
+   "cùng tần số và độ lệch pha không đổi theo thời gian.",
+   "độ lệch pha không đổi theo thời gian.",
+   "cùng biên độ.",
+   "cùng tần số."
+  ],
+  "e": [
+   "Với hai sóng dao động cùng phương trên mặt nước, điều kiện kết hợp được phát biểu đầy đủ là cùng tần số và độ lệch pha không đổi theo thời gian."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 23,
+  "g": 7,
+  "a": "D",
+  "t": "Trong hiện tượng giao thoa sóng của hai nguồn kết hợp A, B cùng pha, điều kiện để tại điểm M cách các nguồn những khoảng d₁, d₂ dao động với biên độ cực đại là",
+  "o": [
+   "d₂ − d₁ = kλ/2.",
+   "d₂ − d₁ = (2k + 1)λ/2.",
+   "d₂ − d₁ = (2k + 1)λ/4.",
+   "d₂ − d₁ = kλ."
+  ],
+  "e": [
+   "Hai sóng đến M cùng pha khi hiệu đường đi bằng số nguyên lần bước sóng, tức d₂ − d₁ = kλ với k ∈ ℤ."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 8,
+  "n": 24,
+  "g": 7,
+  "a": "C",
+  "t": "Trong hiện tượng giao thoa sóng nước với hai nguồn kết hợp A, B dao động cùng pha, điều kiện để tại điểm M cách hai nguồn d₁, d₂ là một cực tiểu giao thoa (đứng yên) là",
+  "o": [
+   "d₂ − d₁ = kλ (k ∈ ℤ).",
+   "d₂ − d₁ = (2k + 1)λ (k ∈ ℤ).",
+   "d₂ − d₁ = (k + 1/2)λ (k ∈ ℤ).",
+   "d₂ − d₁ = (k + 1/4)λ (k ∈ ℤ)."
+  ],
+  "e": [
+   "Hai sóng tới ngược pha khi hiệu đường đi bằng số lẻ lần nửa bước sóng. Nếu biên độ hai sóng tới bằng nhau, chúng triệt tiêu hoàn toàn."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 25,
+  "g": 7,
+  "a": "A",
+  "t": "Giả sử A và B là hai nguồn kết hợp cùng pha giao thoa. Điểm M có biên độ dao động cực đại khi",
+  "o": [
+   "hiệu đường đi của sóng từ hai nguồn đến M bằng một số nguyên lần bước sóng.",
+   "hiệu đường đi của sóng từ hai nguồn đến M bằng một số lẻ lần nửa bước sóng.",
+   "đường đi của sóng từ hai nguồn đến M bằng một số nguyên lần bước sóng.",
+   "đường đi của sóng từ hai nguồn đến M bằng một số lẻ lần nửa bước sóng."
+  ],
+  "e": [
+   "Điều kiện tổng quát của cực đại là d₂ − d₁ = kλ. Không cần từng đường đi riêng lẻ là bội nguyên của λ."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 26,
+  "g": 7,
+  "a": "C",
+  "t": "Trong hiện tượng giao thoa sóng, hai nguồn kết hợp M và N dao động với cùng tần số, cùng biên độ A và cùng pha. Các điểm nằm trên đường trung trực của MN",
+  "o": [
+   "đứng yên không dao động.",
+   "có biên độ sóng tổng hợp bằng A.",
+   "có biên độ sóng tổng hợp bằng 2A.",
+   "dao động với biên độ trung bình."
+  ],
+  "e": [
+   "Các điểm trên đường trung trực cách đều hai nguồn nên hiệu đường đi bằng 0. Hai sóng cùng pha cộng biên độ thành A + A = 2A nếu bỏ qua suy giảm."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 27,
+  "g": 7,
+  "a": "A",
+  "t": "Trong hiện tượng giao thoa sóng cơ, với hai nguồn kết hợp A và B thì khoảng cách giữa hai điểm gần nhau nhất trên đoạn AB dao động với biên độ cực đại là",
+  "o": [
+   "λ/2.",
+   "λ/4.",
+   "λ.",
+   "2λ."
+  ],
+  "e": [
+   "Dịch chuyển một đoạn d trên AB làm hiệu đường đi thay đổi 2d. Hai cực đại liên tiếp có hiệu đường đi chênh nhau λ, nên d = λ/2."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 28,
+  "g": 7,
+  "a": "C",
+  "t": "Trong hiện tượng giao thoa sóng của hai nguồn kết hợp, hai điểm liên tiếp nằm trên đoạn thẳng nối hai nguồn là một cực tiểu và một cực đại giao thoa thì cách nhau một khoảng là",
+  "o": [
+   "λ.",
+   "λ/2.",
+   "λ/4.",
+   "2λ."
+  ],
+  "e": [
+   "Một cực tiểu nằm giữa hai cực đại liền kề cách nhau λ/2, nên khoảng cách cần tìm là λ/4."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 29,
+  "g": 8,
+  "a": "A",
+  "t": "Hiện tượng giao thoa chứng tỏ rằng",
+  "o": [
+   "ánh sáng có bản chất sóng.",
+   "ánh sáng là sóng điện từ.",
+   "ánh sáng có thể bị tán sắc.",
+   "ánh sáng là sóng ngang."
+  ],
+  "e": [
+   "Giao thoa là hiện tượng đặc trưng của sóng. Riêng thí nghiệm giao thoa chưa xác định được ánh sáng thuộc loại sóng nào."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 30,
+  "g": 8,
+  "a": "A",
+  "t": "Để đo bước sóng của ánh sáng đơn sắc người ta có thể dùng",
+  "o": [
+   "thí nghiệm Y-âng về giao thoa ánh sáng.",
+   "thí nghiệm của Newton về ánh sáng đơn sắc.",
+   "thí nghiệm tán sắc ánh sáng.",
+   "thí nghiệm tổng hợp ánh sáng trắng."
+  ],
+  "e": [
+   "Ở thí nghiệm Y-âng, đo khoảng vân i, khoảng cách hai khe a và khoảng cách đến màn D rồi tính λ = ia/D."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 31,
+  "g": 8,
+  "a": "B",
+  "t": "Trong thí nghiệm giao thoa khe Young, khoảng cách giữa hai vân sáng cạnh nhau là",
+  "o": [
+   "λ/(aD).",
+   "λD/a.",
+   "aλ/D.",
+   "λa/D."
+  ],
+  "e": [
+   "Khoảng cách giữa hai vân sáng liên tiếp là khoảng vân i = λD/a."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 32,
+  "g": 8,
+  "a": "D",
+  "t": "Phát biểu nào sau đây là SAI khi nói về khoảng vân trên màn quan sát?",
+  "o": [
+   "Khoảng vân là khoảng cách giữa hai vân sáng kế tiếp.",
+   "Khoảng vân là khoảng cách nhỏ nhất giữa hai vân sáng.",
+   "Khoảng vân là khoảng cách giữa hai vân tối kế tiếp.",
+   "Khoảng vân là khoảng cách giữa hai vân sáng."
+  ],
+  "e": [
+   "Hai vân sáng bất kì có thể cách nhau nhiều khoảng vân. Phải chọn hai vân sáng liên tiếp để khoảng cách bằng i."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 33,
+  "g": 8,
+  "a": "A",
+  "t": "Trong thí nghiệm Young về giao thoa với nguồn ánh sáng đơn sắc, hệ vân trên màn có khoảng vân i. Nếu khoảng cách giữa hai khe tăng lên gấp đôi và khoảng cách từ hai khe đến màn quan sát giảm đi còn một nửa so với ban đầu thì khoảng vân giao thoa trên màn sẽ",
+  "o": [
+   "giảm đi 4 lần.",
+   "không đổi.",
+   "tăng lên 2 lần.",
+   "tăng lên 4 lần."
+  ],
+  "e": [
+   "Thay a′ = 2a và D′ = D/2 vào công thức khoảng vân, ta có i′ = λ(D/2)/(2a) = i/4."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 34,
+  "g": 8,
+  "a": "A",
+  "t": "Trong thí nghiệm Young về giao thoa ánh sáng, nếu giữ nguyên khoảng cách hai khe a và bước sóng λ nhưng tăng khoảng cách từ hai khe đến màn D lên gấp đôi thì khoảng vân i trên màn sẽ",
+  "o": [
+   "tăng 2 lần.",
+   "giảm 2 lần.",
+   "tăng 4 lần.",
+   "không đổi."
+  ],
+  "e": [
+   "Với λ và a không đổi, i = λD/a tỉ lệ thuận với D. Do đó D tăng gấp đôi thì i tăng gấp đôi."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 9,
+  "n": 35,
+  "g": 9,
+  "a": "C",
+  "t": "Sóng dừng là",
+  "o": [
+   "sóng trên dây mà hai đầu dây được giữ cố định.",
+   "sóng được tạo thành giữa hai điểm cố định trong một môi trường.",
+   "sóng được tạo thành do sự giao thoa giữa sóng tới và sóng phản xạ.",
+   "sóng không lan truyền nữa do bị vật cản."
+  ],
+  "e": [
+   "Sóng tới và sóng phản xạ truyền ngược chiều trên cùng một phương giao thoa với nhau, tạo các nút và bụng có vị trí cố định."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 10,
+  "n": 36,
+  "g": 9,
+  "a": "C",
+  "t": "Ta quan sát thấy hiện tượng gì khi trên một sợi dây có sóng dừng?",
+  "o": [
+   "Tất cả các phần tử trên dây đều chuyển động với cùng vận tốc.",
+   "Tất cả các phần tử trên dây đều dao động với biên độ cực đại.",
+   "Trên dây có những bụng sóng xen kẽ với nút sóng.",
+   "Tất cả các phần tử của dây đều đứng yên."
+  ],
+  "e": [
+   "Nút sóng luôn đứng yên, còn bụng sóng dao động với biên độ lớn nhất. Chúng xen kẽ dọc theo dây."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 10,
+  "n": 37,
+  "g": 9,
+  "a": "B",
+  "t": "Khi có sóng dừng trên dây đàn hồi thì trên dây",
+  "o": [
+   "chỉ còn sóng phản xạ, sóng tới bị triệt tiêu.",
+   "có các điểm dao động cực đại xen kẽ với các điểm đứng yên.",
+   "tất cả các điểm đều đứng lại và tạo thành các bó sóng.",
+   "các điểm vẫn dao động đều nhưng sóng ngừng dao động."
+  ],
+  "e": [
+   "Sóng tới và sóng phản xạ tăng cường nhau ở bụng sóng và triệt tiêu nhau ở nút sóng."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 10,
+  "n": 38,
+  "g": 9,
+  "a": "C",
+  "t": "Khảo sát hiện tượng sóng dừng trên dây đàn hồi AB = ℓ. Đầu A nối với nguồn dao động, đầu B cố định thì sóng tới và sóng phản xạ tại B sẽ",
+  "o": [
+   "lệch pha π/4.",
+   "cùng pha.",
+   "ngược pha.",
+   "vuông pha."
+  ],
+  "e": [
+   "Đầu B cố định nên li độ tổng hợp bằng 0. Sóng phản xạ tại B ngược pha với sóng tới, tạo nút sóng."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 10,
+  "n": 39,
+  "g": 9,
+  "a": "B",
+  "t": "Khảo sát hiện tượng sóng dừng trên dây đàn hồi AB có đầu A gắn với nguồn dao động nhỏ, đầu B để tự do. Tại đầu B, sóng phản xạ luôn",
+  "o": [
+   "ngược pha với sóng tới.",
+   "cùng pha với sóng tới.",
+   "vuông pha với sóng tới.",
+   "lệch pha π/2 với sóng tới."
+  ],
+  "e": [
+   "Tại đầu tự do, sóng phản xạ cùng pha với sóng tới nên hai sóng tăng cường nhau, tạo bụng sóng."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 10,
+  "n": 40,
+  "g": 9,
+  "a": "B",
+  "t": "Khi có sóng dừng trên dây, khoảng cách giữa hai nút sóng liên tiếp bằng",
+  "o": [
+   "một bước sóng.",
+   "một nửa bước sóng.",
+   "một phần tư bước sóng.",
+   "một số nguyên lần bước sóng."
+  ],
+  "e": [
+   "Hai nút liên tiếp cách nhau một bó sóng, có chiều dài λ/2."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 10,
+  "n": 41,
+  "g": 9,
+  "a": "D",
+  "t": "Trong hiện tượng sóng dừng trên một sợi dây mà hai đầu được giữ cố định thì độ dài của bước sóng phải bằng",
+  "o": [
+   "độ dài của sợi dây.",
+   "khoảng cách giữa hai nút hoặc hai bụng liên tiếp.",
+   "hai lần độ dài của sợi dây.",
+   "hai lần khoảng cách giữa hai nút hoặc hai bụng kề nhau."
+  ],
+  "e": [
+   "Hai nút hoặc hai bụng liên tiếp cách nhau d = λ/2, do đó λ = 2d."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 10,
+  "n": 42,
+  "g": 9,
+  "a": "B",
+  "t": "Một dây đàn hồi có chiều dài ℓ, hai đầu cố định. Sóng dừng trên dây có bước sóng dài nhất là",
+  "o": [
+   "ℓ/2.",
+   "2ℓ.",
+   "4ℓ.",
+   "ℓ."
+  ],
+  "e": [
+   "Điều kiện ℓ = kλ/2 cho λ = 2ℓ/k với k nguyên dương. Khi k = 1, trên dây có một bó sóng và λ lớn nhất bằng 2ℓ."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 10,
+  "n": 43,
+  "g": 9,
+  "a": "A",
+  "t": "Thực hiện sóng dừng trên dây AB có chiều dài ℓ với đầu B cố định, đầu A dao động theo phương trình u = a cos(2πft). Gọi M là điểm cách B một đoạn d, bước sóng là λ, k là số nguyên. Khẳng định nào sau đây là sai?",
+  "o": [
+   "Vị trí các bụng sóng được xác định bởi công thức d = (2k + 1)λ/2.",
+   "Khoảng cách giữa hai bụng sóng liên tiếp là d = λ/2.",
+   "Khoảng cách giữa một nút sóng và một bụng sóng liên tiếp là d = λ/4.",
+   "Vị trí các nút sóng được xác định bởi công thức d = kλ/2."
+  ],
+  "e": [
+   "B cố định nên là nút. Bụng gần nhất cách B một đoạn λ/4, các bụng tiếp theo cách nhau λ/2. Vậy d = (2k + 1)λ/4."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 10,
+  "n": 44,
+  "g": 9,
+  "a": "B",
+  "t": "Một ống sáo hoặc cột không khí có một đầu kín (cố định) và một đầu hở (tự do) có chiều dài ℓ. Điều kiện để có sóng dừng trong cột khí với bước sóng λ là",
+  "o": [
+   "ℓ = kλ/2 (k = 1, 2, 3, …).",
+   "ℓ = (2k + 1)λ/4 (k = 0, 1, 2, …).",
+   "ℓ = kλ (k = 1, 2, 3, …).",
+   "ℓ = (2k + 1)λ/2 (k = 0, 1, 2, …)."
+  ],
+  "e": [
+   "Đầu kín là nút li độ và đầu hở là bụng li độ. Chiều dài cột khí bằng một số lẻ lần λ/4."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 11,
+  "n": 1,
+  "g": 10,
+  "a": "ĐSĐĐ",
+  "t": "Cho các nhận định sau về sóng điện từ.",
+  "o": [
+   "Sóng điện từ là sóng ngang, truyền được trong chân không.",
+   "Sóng điện từ và sóng cơ học đều truyền được trong chân không.",
+   "Sóng điện từ khi truyền từ không khí vào nước thì tốc độ truyền sóng và bước sóng đều giảm.",
+   "Tia hồng ngoại, ánh sáng nhìn thấy, tia tử ngoại, tia X và tia gamma đều là sóng điện từ có tần số khác nhau."
+  ],
+  "e": [
+   "Điện trường và từ trường dao động vuông góc với phương truyền. Sóng điện từ truyền được trong chân không.",
+   "Sóng cơ cần môi trường vật chất để lan truyền.",
+   "Chiết suất tăng nên v = c/n giảm. Tần số không đổi nên λ = v/f cũng giảm.",
+   "Các bức xạ này thuộc những dải tần khác nhau của phổ điện từ."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 11,
+  "n": 2,
+  "g": 10,
+  "a": "SĐĐS",
+  "t": "Phát biểu nào sau đây đúng, sai khi nói về sóng điện từ?",
+  "o": [
+   "Sóng điện từ không lan truyền được trong chân không.",
+   "Sóng điện từ là điện từ trường lan truyền trong không gian.",
+   "Sóng điện từ là sóng ngang.",
+   "Ánh sáng đơn sắc có bước sóng 0,75 μm ứng với màu vàng."
+  ],
+  "e": [
+   "Trong chân không, sóng điện từ truyền với tốc độ c ≈ 3 × 10⁸ m/s.",
+   "Sóng điện từ là sự lan truyền của điện từ trường biến thiên.",
+   "Vectơ điện trường và vectơ cảm ứng từ đều vuông góc với phương truyền sóng.",
+   "0,75 μm thuộc vùng đỏ, gần ranh giới hồng ngoại."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 11,
+  "n": 3,
+  "g": 10,
+  "a": "ĐĐSĐ",
+  "t": "Các nhận định sau về thang sóng điện từ đúng hay sai?",
+  "o": [
+   "Ứng dụng của tia hồng ngoại là dùng để sấy khô, sưởi ấm.",
+   "Tia tử ngoại có khả năng diệt khuẩn và kích thích phát triển tế bào xương.",
+   "Bức xạ có bước sóng 0,3 μm thuộc vùng bức xạ hồng ngoại.",
+   "Tia tử ngoại, tia hồng ngoại, tia gamma có cùng bản chất sóng điện từ."
+  ],
+  "e": [
+   "Vật hấp thụ bức xạ hồng ngoại sẽ nóng lên.",
+   "Một số dải tử ngoại có tác dụng diệt khuẩn. UVB giúp da tổng hợp vitamin D, hỗ trợ sự phát triển xương.",
+   "0,3 μm nhỏ hơn 0,38 μm nên thuộc vùng tử ngoại.",
+   "Các tia này khác nhau về tần số nhưng cùng bản chất điện từ."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 11,
+  "n": 4,
+  "g": 10,
+  "a": "ĐSSĐ",
+  "t": "Xét các tính chất và ứng dụng thực tiễn của thang sóng điện từ trong đời sống và kĩ thuật.",
+  "o": [
+   "Điều khiển từ xa (remote) của tivi, máy lạnh thường sử dụng sóng điện từ thuộc vùng tia hồng ngoại.",
+   "Trong chân không, tia X có tốc độ truyền lớn hơn tốc độ truyền của sóng vô tuyến FM.",
+   "Tia tử ngoại có bước sóng nằm trong khoảng từ 0,38 μm đến 0,76 μm nên mắt người nhìn thấy được.",
+   "Sóng vi ba và sóng vô tuyến dùng trong thông tin liên lạc vệ tinh đều có thể truyền thẳng qua tầng điện li và chân không."
+  ],
+  "e": [
+   "Remote thường mã hóa tín hiệu thành các xung hồng ngoại.",
+   "Mọi sóng điện từ trong chân không đều truyền với tốc độ c.",
+   "Khoảng đó là vùng nhìn thấy theo quy ước của đề. Tia tử ngoại có bước sóng ngắn hơn.",
+   "Các dải tần dùng để liên lạc vệ tinh có thể xuyên qua tầng điện li và truyền trong chân không."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 11,
+  "n": 5,
+  "g": 10,
+  "a": "ĐĐSS",
+  "t": "Cho các nhận định sau về giao thoa sóng.",
+  "o": [
+   "Để đo bước sóng của ánh sáng đơn sắc người ta có thể dùng thí nghiệm Y-âng về giao thoa ánh sáng.",
+   "Trong thí nghiệm giao thoa khe Young, khoảng cách giữa hai vân sáng cạnh nhau là λD/a.",
+   "Thí nghiệm được sử dụng để đo bước sóng ánh sáng là thí nghiệm với ánh sáng đơn sắc của Newton.",
+   "Hiện tượng giao thoa sóng là hiện tượng gặp nhau của hai sóng tại một điểm trong môi trường truyền sóng."
+  ],
+  "e": [
+   "Đo i, a và D rồi tính λ = ia/D.",
+   "Hai vân sáng kế tiếp cách nhau một khoảng vân i = λD/a.",
+   "Thí nghiệm lăng kính của Newton kiểm tra tính đơn sắc, không đo bước sóng theo cách này.",
+   "Chỉ gặp nhau chưa đủ. Hai sóng kết hợp tạo nên các cực đại và cực tiểu ổn định."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 12,
+  "n": 6,
+  "g": 10,
+  "a": "SĐĐĐ",
+  "t": "Các nhận định sau về hiện tượng giao thoa sóng đúng hay sai?",
+  "o": [
+   "Trong thí nghiệm Young với ánh sáng đơn sắc, khoảng vân là i. Khoảng cách giữa hai vân sáng bậc 3 ở hai bên vân trung tâm là 5i.",
+   "Trên mặt nước có hai nguồn kết hợp A, B với uₐ = uᵦ = 2cos(40πt) (cm). Tốc độ sóng là 80 cm/s. Điểm M cách A, B lần lượt 20 cm và 30 cm là cực tiểu thứ 3.",
+   "Trên mặt chất lỏng, hai nguồn kết hợp A và B có uₐ = uᵦ = 2cos(ωt) (cm). Tại trung điểm O của AB, sóng có biên độ 4 cm.",
+   "Trong thí nghiệm Young với ánh sáng đơn sắc, a = 1 mm, D = 2 m và i = 0,8 mm. Bước sóng ánh sáng là 0,4 μm."
+  ],
+  "e": [
+   "Hai vân ở x = ±3i nên cách nhau 6i.",
+   "f = 40π/(2π) = 20 Hz, λ = 80/20 = 4 cm. Hiệu đường đi 10 cm bằng 2,5λ, ứng với cực tiểu thứ 3.",
+   "O cách đều hai nguồn cùng pha. Bỏ qua suy giảm biên độ, hai sóng cộng thành 2 + 2 = 4 cm.",
+   "λ = ia/D = 0,8 × 1/2000 mm = 0,4 μm."
+  ]
+ },
+ {
+  "c": 1,
+  "p": 12,
+  "n": 7,
+  "g": 10,
+  "a": "ĐĐĐS",
+  "t": "Trong thí nghiệm Young về giao thoa ánh sáng đơn sắc trong không khí, hai khe hẹp cách nhau a = 1,2 mm, mặt phẳng chứa hai khe cách màn quan sát D = 1,8 m. Nguồn sáng phát bức xạ đơn sắc có bước sóng λ = 0,6 μm. Xét tính đúng sai của các phát biểu sau.",
+  "o": [
+   "Ánh sáng đơn sắc dùng trong thí nghiệm thuộc vùng ánh sáng nhìn thấy.",
+   "Khoảng vân giao thoa đo được trên màn quan sát là 0,9 mm.",
+   "Tại điểm M trên màn cách vân trung tâm một đoạn 3,6 mm là vân sáng bậc 4.",
+   "Khoảng cách giữa vân sáng bậc 2 và vân tối thứ 3 nằm ở hai bên vân trung tâm là 4,5 mm."
+  ],
+  "e": [
+   "0,6 μm nằm trong khoảng 0,38–0,76 μm.",
+   "i = λD/a = 0,6 × 1,8/1,2 = 0,9 mm.",
+   "3,6/0,9 = 4 nên M là vân sáng bậc 4.",
+   "Hai vân khác phía nên khoảng cách là 2i + 2,5i = 4,5i = 4,05 mm."
+  ]
+ }
+];
+for(let q of bank){
+const format=v=>v.replaceAll('uₐ','u<sub>A</sub>').replaceAll('uᵦ','u<sub>B</sub>').replace(/([va])_?max/g,'$1<sub>max</sub>')
+q.o=q.o.map(format);q.t=format(q.t);q.e=q.e.map(format)
+}
+const titles=['Đại cương về dao động điều hòa','Vận tốc và gia tốc','Năng lượng trong dao động','Tắt dần, cưỡng bức và cộng hưởng','Đúng / Sai · Dao động','Sóng cơ và đặc trưng của sóng','Sóng điện từ và thang sóng','Giao thoa sóng cơ','Giao thoa ánh sáng','Sóng dừng','Đúng / Sai · Sóng'],chap=['Dao động','Sóng'],key='wave-atelier-hki-122-v1',app=document.querySelector('main')
+let state={sets:{},mode:0},s=null
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{document.querySelector('#notice').textContent='Trình duyệt đang chặn lưu tiến độ. Bài làm chỉ giữ trong phiên này.'}}
+function theme(){document.documentElement.dataset.theme=state.dark?'dark':'light';document.querySelector('#theme').textContent=state.dark?'☀ Sáng':'☾ Tối'}
+theme()
+const all=bank.map((q,i)=>i),filter=g=>all.filter(i=>g==12||bank[i].g==g||g==13+bank[i].c||g==15&&bank[i].a.length==4)
+function wave(){
+let paths=''
+for(let j=0;j<26;j++){
+let d=''
+for(let x=0;x<=540;x+=2){let y=146+Math.sin(x/54+j*.081)*Math.sin(x/181)*100+(j-12)*2.5;d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+paths+='<path d="'+d+'" stroke="'+(j==13?'#ffd394':'#88cbff')+'" opacity="'+(j==13?1:.22+j*.012)+'" stroke-width="'+(j==13?2.4:1)+'"/>'
+}
+return '<svg aria-hidden="true" viewBox="0 0 540 290" fill="none" preserveAspectRatio="none"><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#92bce1" opacity=".3"/></pattern><rect width="100%" height="100%" fill="url(#dots)"/><path d="M0 146H540 M285 10V280" stroke="#8fb8dd" opacity=".45" stroke-dasharray="4 5"/>'+paths+'</svg>'}
+function plot(){return '<svg class="plot" viewBox="0 0 430 190" role="img" aria-label="Đồ thị li độ theo thời gian, xuất phát tại gốc theo chiều âm"><path stroke="currentColor" fill="none" d="M40 180V10l-4 8m4-8 4 8M27 96H418l-8-4m8 4-8 4"/><path stroke="currentColor" opacity=".35" stroke-dasharray="4 4" d="M40 35H391M40 157H391"/><path fill="none" stroke="var(--accent)" stroke-width="3" d="'+Array.from({length:352},(_,x)=>(x?'L':'M')+(40+x)+' '+(96+61*Math.sin(x*Math.PI/78))).join('')+'"/><g fill="currentColor" font-size="15"><text x="50" y="18">x (cm)</text><text x="388" y="84">t (s)</text><text x="21" y="40">2</text><text x="10" y="163">−2</text><text x="20" y="114">0</text>'+[1,2,3,4].map(n=>'<text x="'+(40+n*78+(n%2?4:5))+'" y="'+(n%2?116:86)+'">0,'+n*2+'</text>').join('')+'</g></svg>'}
+const count=t=>t?t.ids.filter(i=>full(t,i)).length:0,full=(t,i)=>t.ans[i]?.length===bank[i].a.length&&!t.ans[i].includes('-'),correct=(t,i)=>t.ans[i]===bank[i].a
+const bar=(a,b)=>'<div class="bar"><div style="width:'+100*a/b+'%"></div></div>',btn=(label,action,cls='',other='')=>'<button class="'+cls+'" onclick="'+action+'" '+other+'>'+label+'</button>'
+function home(){
+s=null
+let m=state.mode,sets=state.sets,last=sets[state.last],resume=last&&!last.done&&last.m===m,done=new Set()
+for(let t of Object.values(sets))if(t.m===m)t.ids.forEach(i=>{if(full(t,i))done.add(i)})
+app.innerHTML='<header>'+wave()+'<div><small>Wave Atelier · Học kì I · 2026–2027</small><h1>Dao động <i>&</i> Sóng</h1><p>107 câu trắc nghiệm &nbsp; · &nbsp; 15 câu đúng/sai</p><div class="tools">'+btn(resume?'Tiếp tục bài làm →':'Làm cả bộ →',resume?'openSet(state.last)':'start(12)','gold')+btn('Trộn 20 câu','start(16)','glass')+'</div></div></header>'+
+'<div class="row section"><h2>Chọn chủ đề</h2><div class="tools switch">'+['Luyện tập','Thi thử'].map((v,i)=>btn(v,'state.mode='+i+';save();home()',m===i?'active':'')).join('')+'</div></div><div class="row muted" style="margin-bottom:16px"><span>'+(m?'Có thể đổi đáp án đến khi nộp bài.':'Chấm và hiện lời giải sau mỗi câu.')+'</span><b class="progress"><span class="ring" style="--pc:'+done.size/1.22+'%">'+Math.round(done.size/1.22)+'%</span>'+done.size+' / 122 câu</b></div><div class="grid">'+chap.map((name,c)=>{
+let list=filter(13+c),n=list.filter(i=>done.has(i)).length
+return '<article><div class="row"><div><small class="tag">Chương '+(c+1)+' · '+list.length+' câu</small><h3>'+name+'<svg aria-hidden="true" viewBox="0 0 72 32" fill="none" stroke="currentColor" stroke-width="2"><path opacity=".35" stroke-dasharray="3 3" d="M0 16H72"/><path d="'+(c?'M1 16Q10 -10 19 16T37 16T55 16T73 16':'M1 16C6 -5 13 -3 18 16S30 30 35 16S46 8 51 16S61 21 71 16')+'"/></svg></h3></div>'+btn('Cả chương →','start('+(13+c)+')')+'</div>'+bar(n,list.length)+titles.map((v,g)=>{
+if((g<5)!==(!c))return ''
+let ids=filter(g),k=ids.filter(i=>done.has(i)).length
+return btn('<b>'+(g==4||g==10?'ĐS':'0'+(c?g-4:g+1))+'</b>'+v+'<span>'+(k?k+'/':'')+ids.length+' câu ›</span>','start('+g+')','topic')
+}).join('')+'</article>'}).join('')+'</div><div class="tools foot">'+btn('Cả bộ · 122 câu','start(12)')+btn('Tất cả đúng/sai','start(15)')+(sets[m+'-17']?btn('Ôn lại câu sai','start(17)'):'')+'</div><footer>Tiến độ từng bộ và từng chế độ được lưu riêng trên trình duyệt này. Thanh tiến độ chương tính các câu đã trả lời đủ ở mọi bộ cùng chế độ.</footer>'
+scrollTo(0,0)}
+function start(g){
+let id=state.mode+'-'+g
+if(!state.sets[id]){
+let ids=filter(g)
+if(g===16){ids=all.slice();for(let j=ids.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[ids[k],ids[j]]=[ids[j],ids[k]]}ids=ids.slice(0,20)}
+state.sets[id]={ids,m:state.mode,ans:{},flag:{},p:0,g,title:titles[g]||['Cả bộ','Dao động','Sóng','Đúng / Sai','Trộn 20 câu'][g-12]}
+}
+openSet(id)}
+function openSet(id){state.last=id;s=state.sets[id];save();s.done?result():go(s.p)}
+function go(p){if(p<0||p>=s.ids.length)return;s.p=p;save();render();scrollTo(0,0)}
+function selectAnswer(j,v){
+let i=s.ids[s.p],q=bank[i]
+if(s.done||(!s.m&&full(s,i)))return
+let a=(s.ans[i]||'-'.repeat(q.a.length)).split('');a[j]=v;s.ans[i]=a.join('');save();render()
+}
+function filterMap(v,el){const d=el.closest('details');d.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('picked',b===el));let n=0;d.querySelectorAll('.map button').forEach((b,p)=>{const i=s.ids[p];b.hidden=v===1?full(s,i):v===2?!s.flag[i]:false;if(!b.hidden)n++});d.querySelector('.empty').hidden=n>0}
+function grid(){return '<div class="map">'+s.ids.map((i,p)=>btn((s.flag[i]?'★':'')+(p+1),'go('+p+')',((s.done||!s.m&&full(s,i))?correct(s,i)?'good':'bad':s.ans[i]?'picked':'')+(p===s.p?' here':''))).join('')+'</div>'}
+function render(){
+let i=s.ids[s.p],q=bank[i],a=s.ans[i]||'',tf=q.a.length>1,show=s.done||!s.m&&full(s,i),n=count(s),total=s.ids.length
+function choice(j,v,label){let right=q.a[j]===v,chosen=a[j]===v
+return btn(label+(show&&right?' ✓':show&&chosen?' ✕':''),'selectAnswer('+j+',\''+v+'\')',(tf?'':'opt ')+(show?right?'good':chosen?'bad':'':chosen?'picked':''),show?'disabled':'aria-pressed="'+chosen+'"')}
+app.innerHTML='<div class="stage"><div class="row">'+btn('← Chủ đề','home()')+'<strong>'+s.title+'</strong>'+btn(s.done?'Kết quả':'Nộp bài',s.done?'result()':'finish()','primary')+'</div>'+bar(n,total)+'<div class="row muted" style="margin-bottom:12px"><b>'+(s.done?'Xem lại':s.m?'Thi thử':'Luyện tập')+' · '+(s.p+1)+' / '+total+'</b>Đã làm '+n+' câu</div><article><div class="row"><small class="tag">'+chap[q.c]+' · '+(tf?'Đ/S':'A–D')+' · Câu '+q.n+' · Trang '+q.p+'</small>'+btn(s.flag[i]?'★ Đã đánh dấu':'☆ Đánh dấu','s.flag['+i+']=!s.flag['+i+'];save();render()')+'</div><div class="question">'+q.t+'</div>'+(q.p==6&&tf&&q.n==4?plot():'')+
+q.o.map((o,j)=>tf?'<div class="tf"><b>'+'abcd'[j]+')</b> '+o+'<div class="pair">'+choice(j,'Đ','Đúng')+choice(j,'S','Sai')+'</div>'+(show?'<div class="note"><b>'+(a[j]&&a[j]!='-'?'Đã chọn '+a[j]:'Chưa chọn')+' · '+(q.a[j]=='Đ'?'Đúng':'Sai')+'</b> — '+q.e[j]+'</div>':'')+'</div>':choice(0,'ABCD'[j],'<b class="key">'+'ABCD'[j]+'</b><span>'+o+'</span>')).join('')+
+(show?'<div class="note" role="status"><b>'+(correct(s,i)?'Chính xác':!a?'Bỏ trống':'Chưa đúng')+' · Đáp án '+q.a+'</b>'+(!tf?'<br>'+q.e[0]:'')+'</div>':'')+
+'<div class="row foot">'+btn('← Trước','go(s.p-1)','',s.p?'':'disabled')+(s.p<total-1?btn('Câu tiếp →','go(s.p+1)','primary'):btn(s.done?'Kết quả':'Nộp bài',s.done?'result()':'finish()','primary'))+'</div></article><details><summary>Danh sách câu hỏi · '+Object.values(s.flag).filter(Boolean).length+' đã đánh dấu</summary><div class="tools filters">'+['Tất cả','Chưa xong','Đánh dấu'].map((t,v)=>btn(t,'filterMap('+v+',this)',v?'':'picked')).join('')+'</div><p class="muted empty" hidden>Không có câu phù hợp.</p>'+grid()+'</details><footer>Điểm luyện tập quy về thang 10. Mỗi câu A–D đúng được 0,25 điểm. Câu đúng/sai có 1, 2, 3, 4 ý đúng lần lượt được 0,1 / 0,25 / 0,5 / 1 điểm.</footer></div>'}
+function finish(){let left=s.ids.length-count(s);if(left&&!confirm('Còn '+left+' câu chưa làm đủ. Vẫn nộp bài?'))return;s.done=true;save();result()}
+function redo(){let g=s.g;if(g===17){s.p=0;s.done=false;s.ans={};go(0);return}delete state.sets[state.last];start(g)}
+function retry(){let ids=s.ids.filter(i=>!correct(s,i)),id=s.m+'-17';state.sets[id]={ids,m:s.m,g:17,p:0,flag:{},ans:{},title:'Ôn lại câu sai'};openSet(id)}
+function result(){
+let max=0,sum=0,good=0
+for(let i of s.ids){let a=bank[i].a,k=[...a].filter((v,j)=>s.ans[i]?.[j]===v).length;max+=a.length==1?.25:1;sum+=a.length==1?k*.25:[0,.1,.25,.5,1][k];good+=Number(correct(s,i))}
+app.innerHTML='<div class="stage panel"><small>Kết quả · '+s.title+'</small><div class="score">'+(10*sum/max).toFixed(2).replace('.',',')+' / 10</div><p>Đúng trọn vẹn '+good+' / '+s.ids.length+' câu · '+(s.ids.length-count(s))+' câu chưa làm đủ</p><div class="tools">'+(good<s.ids.length?btn('Ôn câu sai và bỏ sót','retry()','primary'):'')+btn('Làm lại','redo()')+btn('Về chủ đề','home()')+'</div><p>Chọn số thứ tự để xem lời giải.</p>'+grid()+'</div>';scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(!s||!document.querySelector('.question')||e.metaKey||e.ctrlKey||e.altKey)return
+if(e.key==='ArrowRight')go(s.p+1)
+if(e.key==='ArrowLeft')go(s.p-1)
+let j='abcd1234'.indexOf(e.key.toLowerCase())
+if(j>=0&&bank[s.ids[s.p]].a.length===1)selectAnswer(0,'ABCD'[j%4])})
+home()
+</script></body></html>
