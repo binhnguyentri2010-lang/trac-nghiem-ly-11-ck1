@@ -154,7 +154,7 @@ body{background:linear-gradient(180deg,var(--bg-subtle),var(--bg) 580px) fixed}n
 @media(max-width:365px){header .tools button{padding:8px;font-size:13px}header small{letter-spacing:.7px}.grid h3 svg{display:none}.stage article .foot button{min-width:0}.stage article>.row:first-child button{font-size:12px}.section+.row>span{max-width:50%}.topic{gap:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (hover:hover) and (pointer:fine){
- header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx,75%) var(--my,50%),#81d4ff2b,transparent);opacity:0}
+
  header:hover::before,header:hover .probe{opacity:1}
  .probe{opacity:0;pointer-events:none}
  .grid article:hover{border-color:var(--accent-border);box-shadow:0 9px 24px #102b4515}
@@ -196,8 +196,7 @@ body{background:linear-gradient(180deg,var(--bg-subtle),var(--bg) 580px) fixed}n
 @media(max-width:760px){.grid h3 .lab{width:55px;height:34px}.score svg{width:59px;height:59px}.score{gap:10px}}
 @media(max-width:365px){.grid h3 .lab{width:36px;height:29px}.grid h3{gap:4px;font-size:21px}}
 @media(prefers-reduced-motion:no-preference){
- .swell{animation:swell 5s ease-in-out infinite alternate;transform-origin:270px 146px}
- .beam{animation:beam 10s linear infinite}
+
  .pend{animation:swing 2.5s ease-in-out infinite}
  .lab .front{animation:spread 3.2s linear infinite;animation-delay:var(--delay)}
  .grid article{transition:transform .24s ease-out,box-shadow .24s,border-color .2s}
@@ -207,12 +206,28 @@ body{background:linear-gradient(180deg,var(--bg-subtle),var(--bg) 580px) fixed}n
  @keyframes spread{from{transform:scale(.09);opacity:1}to{transform:scale(1);opacity:0}}
  @media(hover:hover) and (pointer:fine){
  .grid article{transform:perspective(1150px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
- .grid article::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(180px circle at var(--x) var(--y),#66b7ff26,transparent);opacity:0;transition:opacity .25s}
- .grid article+article::after{background:radial-gradient(180px circle at var(--x) var(--y),#efb25229,transparent)}
- .grid article:hover::after{opacity:1}
+
  button.gold:enabled:hover,button.glass:enabled:hover,button.primary:enabled:hover{transform:translate(var(--dx,0px),var(--dy,-2px))}
  }}
 @media(prefers-reduced-motion:reduce){.beam{display:none}.lab .front{opacity:.42}.lab .front:nth-of-type(2){transform:scale(.55)}}
+
+.stage .bar div{transform-origin:left}
+header>.wavebox{position:absolute;right:0;top:0;width:48%;height:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 16%)}
+header>.wavebox img{display:block;width:100%;height:100%;pointer-events:none}
+header>.wavebox+div{pointer-events:none}
+header>.wavebox+div button{pointer-events:auto}
+.wavebox i{position:absolute;top:-5px;left:-5px;width:10px;height:10px;pointer-events:none;background:#ffdf9b;box-shadow:0 0 0 6px #ffda8a33,0 0 22px #ffd08a;border-radius:50%;opacity:0;transition:opacity .15s}
+@media(max-width:760px){header>.wavebox{width:100%;height:105px;top:auto;bottom:-15px}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .wavebox:hover i{opacity:1}
+ .wavebox img{transition:transform .35s ease-out}
+ .wavebox:hover img{transform:translateY(0)}
+ .grid article{transform:none}
+ .grid article:hover{transform:translateY(-2px)}
+}
+.stage button{transition:color .12s,background-color .12s,border-color .12s}
+.stage .opt{transition:none}
+@media(max-width:760px){.lab .front,.lab .pend{animation-iteration-count:2}}
 </style><body><nav><button class="logo" onclick="home()"><svg width="38" height="38" viewBox="0 0 38 38"><path d="M4 19 Q11 0 19 19T34 19" stroke="#a8d6ff" fill="none" stroke-width="2.5"/><circle cx="19" cy="19" r="3" fill="#edc58d"/></svg>VẬT LÍ 11</button><div class="tools"><span class="name">Na béo</span><button id="theme" onclick="state.dark=!state.dark;theme();save()"></button></div></nav><div id="notice"></div><main id="app"></main><script>
 const bank=[
  {
@@ -2346,15 +2361,18 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{docume
 function theme(){document.documentElement.dataset.theme=state.dark?'dark':'light';document.querySelector('#theme').textContent=state.dark?'☀ Sáng':'☾ Tối'}
 theme()
 const all=bank.map((q,i)=>i),filter=g=>all.filter(i=>g==12||bank[i].g==g||g==13+bank[i].c||g==15&&bank[i].a.length==4)
+let waveArt=''
 function wave(){
-let paths='',beam=''
+if(waveArt)return waveArt
+let paths=""
 for(let j=0;j<26;j++){
 let d=''
-for(let x=0;x<=540;x+=2){let y=146+Math.sin(x/54+j*.081)*Math.sin(x/181)*100+(j-12)*2.5;d+=(x?'L':'M')+x+' '+y.toFixed(1)}
-if(j===13)beam='<path class="beam" pathLength="1000" stroke="#fff7d6" stroke-linecap="round" stroke-width="5" stroke-dasharray="1 249" d="'+d+'"/>'
+for(let x=0;x<=540;x+=4){let y=146+Math.sin(x/54+j*.081)*Math.sin(x/181)*100+(j-12)*2.5;d+=(x?'L':'M')+x+' '+y.toFixed(1)}
 paths+='<path class="trace" d="'+d+'" stroke="'+(j==13?'#ffd394':'#88cbff')+'" opacity="'+(j==13?1:.22+j*.012)+'" stroke-width="'+(j==13?2.4:1)+'"/>'
 }
-return '<svg aria-hidden="true" viewBox="0 0 540 290" fill="none" preserveAspectRatio="none"><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#92bce1" opacity=".3"/></pattern><rect width="100%" height="100%" fill="url(#dots)"/><path d="M0 146H540 M285 10V280" stroke="#8fb8dd" opacity=".45" stroke-dasharray="4 5"/><g class="swell">'+paths+beam+'<g class="probe" transform="translate(270 124)"><circle r="18" fill="#ffd398" opacity=".16"/><circle r="10" stroke="#ffdda7" opacity=".7"/><circle r="4.5" fill="#ffdc9f" stroke="#fff"/></g></g></svg>'}
+let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" fill="none" preserveAspectRatio="none"><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#92bce1" opacity=".3"/></pattern><rect width="100%" height="100%" fill="url(#dots)"/><path d="M0 146H540 M285 10V280" stroke="#8fb8dd" opacity=".45" stroke-dasharray="4 5"/><g class="swell">'+paths+'</g></svg>'
+waveArt='<div class="wavebox" aria-hidden="true"><img draggable="false" alt="" src="data:image/svg+xml,'+encodeURIComponent(svg)+'"><i></i></div>'
+return waveArt}
 function plot(){return '<svg class="plot" viewBox="0 0 430 190" role="img" aria-label="Đồ thị li độ theo thời gian, xuất phát tại gốc theo chiều âm"><path stroke="currentColor" fill="none" d="M40 180V10l-4 8m4-8 4 8M27 96H418l-8-4m8 4-8 4"/><path stroke="currentColor" opacity=".35" stroke-dasharray="4 4" d="M40 35H391M40 157H391"/><path fill="none" stroke="var(--accent)" stroke-width="3" d="'+Array.from({length:352},(_,x)=>(x?'L':'M')+(40+x)+' '+(96+61*Math.sin(x*Math.PI/78))).join('')+'"/><g fill="currentColor" font-size="15"><text x="50" y="18">x (cm)</text><text x="388" y="84">t (s)</text><text x="21" y="40">2</text><text x="10" y="163">−2</text><text x="20" y="114">0</text>'+[1,2,3,4].map(n=>'<text x="'+(40+n*78+(n%2?4:5))+'" y="'+(n%2?116:86)+'">0,'+n*2+'</text>').join('')+'</g></svg>'}
 const count=t=>t?t.ids.filter(i=>full(t,i)).length:0,full=(t,i)=>t.ans[i]?.length===bank[i].a.length&&!t.ans[i].includes('-'),correct=(t,i)=>t.ans[i]===bank[i].a
 const bar=(a,b)=>'<div class="bar"><div style="width:'+100*a/b+'%"></div></div>',btn=(label,action,cls='',other='')=>'<button class="'+cls+'" onclick="'+action+'" '+other+'>'+label+'</button>'
@@ -2370,6 +2388,7 @@ if((g<5)!==(!c))return ''
 let ids=filter(g),k=ids.filter(i=>done.has(i)).length
 return btn('<b>'+(g==4||g==10?'ĐS':'0'+(c?g-4:g+1))+'</b>'+v+'<span>'+(k?k+'/':'')+ids.length+' câu ›</span>','start('+g+')','topic')
 }).join('')+'</article>'}).join('')+'</div><div class="tools foot">'+btn('Cả bộ · 122 câu','start(12)')+btn('Tất cả đúng/sai','start(15)')+(sets[m+'-17']?btn('Ôn lại câu sai','start(17)'):'')+'</div><footer>Tiến độ từng bộ và từng chế độ được lưu riêng trên trình duyệt này. Thanh tiến độ chương tính các câu đã trả lời đủ ở mọi bộ cùng chế độ.</footer>'
+document.querySelector('.wavebox').onpointermove=trackWave
 scrollTo(0,0)}
 function start(g){
 let id=state.mode+'-'+g
@@ -2380,11 +2399,11 @@ state.sets[id]={ids,m:state.mode,ans:{},flag:{},p:0,g,title:titles[g]||['Cả b�
 }
 openSet(id)}
 function openSet(id){state.last=id;s=state.sets[id];save();s.done?result():go(s.p)}
-function go(p){if(p<0||p>=s.ids.length)return;let dx=p<s.p?-16:16;s.p=p;save();render();scrollTo(0,0);fx(document.querySelector('.stage article'),[{transform:'translateX('+dx+'px)',opacity:.45},{transform:'none',opacity:1}],215)}
+function go(p){if(p<0||p>=s.ids.length)return;let dx=p<s.p?-6:6;s.p=p;save();render();scrollTo(0,0);fx(document.querySelector('.stage article'),[{transform:'translateX('+dx+'px)',opacity:.78},{transform:'none',opacity:1}],135)}
 function selectAnswer(j,v){
 let i=s.ids[s.p],q=bank[i]
 if(s.done||(!s.m&&full(s,i)))return
-const prev=count(s);let a=(s.ans[i]||'-'.repeat(q.a.length)).split('');a[j]=v;s.ans[i]=a.join('');save();render();feedback(i);if(count(s)>prev)fx(document.querySelector('.stage .bar div'),[{width:100*prev/s.ids.length+'%'},{width:100*count(s)/s.ids.length+'%'}],420)
+const prev=count(s);let a=(s.ans[i]||'-'.repeat(q.a.length)).split('');a[j]=v;s.ans[i]=a.join('');save();render();feedback(i);if(count(s)>prev)fx(document.querySelector('.stage .bar div'),[{transform:'scaleX('+prev/count(s)+')'},{transform:'scaleX(1)'}],200)
 }
 function filterMap(v,el){const d=el.closest('details');d.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('picked',b===el));let n=0;d.querySelectorAll('.map button').forEach((b,p)=>{const i=s.ids[p];b.hidden=v===1?full(s,i):v===2?!s.flag[i]:false;if(!b.hidden)n++});d.querySelector('.empty').hidden=n>0}
 function grid(){return '<div class="map">'+s.ids.map((i,p)=>btn((s.flag[i]?'★':'')+(p+1),'go('+p+')',((s.done||!s.m&&full(s,i))?correct(s,i)?'good':'bad':s.ans[i]?'picked':'')+(p===s.p?' here':''))).join('')+'</div>'}
@@ -2395,7 +2414,7 @@ return btn(label+(show&&right?' <svg class="tick" viewBox="0 0 24 24" aria-label
 app.innerHTML='<div class="stage"><div class="row">'+btn('← Chủ đề','home()')+'<strong>'+s.title+'</strong>'+btn(s.done?'Kết quả':'Nộp bài',s.done?'result()':'finish()','primary')+'</div>'+bar(n,total)+'<div class="row muted" style="margin-bottom:12px"><b>'+(s.done?'Xem lại':s.m?'Thi thử':'Luyện tập')+' · '+(s.p+1)+' / '+total+'</b>Đã làm '+n+' câu</div><article><div class="row"><small class="tag">'+chap[q.c]+' · '+(tf?'Đ/S':'A–D')+' · Câu '+q.n+' · Trang '+q.p+'</small>'+btn(s.flag[i]?'★ Đã đánh dấu':'☆ Đánh dấu','s.flag['+i+']=!s.flag['+i+'];save();render()')+'</div><div class="question">'+q.t+'</div>'+(q.p==6&&tf&&q.n==4?plot():'')+
 q.o.map((o,j)=>tf?'<div class="tf"><b>'+'abcd'[j]+')</b> '+o+'<div class="pair">'+choice(j,'Đ','Đúng')+choice(j,'S','Sai')+'</div>'+(show?'<div class="note"><b>'+(a[j]&&a[j]!='-'?'Đã chọn '+a[j]:'Chưa chọn')+' · '+(q.a[j]=='Đ'?'Đúng':'Sai')+'</b> — '+q.e[j]+'</div>':'')+'</div>':choice(0,'ABCD'[j],'<b class="key">'+'ABCD'[j]+'</b><span>'+o+'</span>')).join('')+
 (show?'<div class="note" role="status"><b>'+(correct(s,i)?'Chính xác':!a?'Bỏ trống':'Chưa đúng')+' · Đáp án '+q.a+'</b>'+(!tf?'<br>'+q.e[0]:'')+'</div>':'')+
-'<div class="row foot">'+btn('← Trước','go(s.p-1)','',s.p?'':'disabled')+(s.p<total-1?btn('Câu tiếp →','go(s.p+1)','primary'):btn(s.done?'Kết quả':'Nộp bài',s.done?'result()':'finish()','primary'))+'</div></article><details><summary>Danh sách câu hỏi · '+Object.values(s.flag).filter(Boolean).length+' đã đánh dấu</summary><div class="tools filters">'+['Tất cả','Chưa xong','Đánh dấu'].map((t,v)=>btn(t,'filterMap('+v+',this)',v?'':'picked')).join('')+'</div><p class="muted empty" hidden>Không có câu phù hợp.</p>'+grid()+'</details><footer>Điểm luyện tập quy về thang 10. Mỗi câu A–D đúng được 0,25 điểm. Câu đúng/sai có 1, 2, 3, 4 ý đúng lần lượt được 0,1 / 0,25 / 0,5 / 1 điểm.</footer></div>'}
+'<div class="row foot">'+btn('← Trước','go(s.p-1)','',s.p?'':'disabled')+(s.p<total-1?btn('Câu tiếp →','go(s.p+1)','primary'):btn(s.done?'Kết quả':'Nộp bài',s.done?'result()':'finish()','primary'))+'</div></article><details ontoggle="if(this.open&&!this.querySelector(\'.map\'))this.insertAdjacentHTML(\'beforeend\',grid())"><summary>Danh sách câu hỏi · '+Object.values(s.flag).filter(Boolean).length+' đã đánh dấu</summary><div class="tools filters">'+['Tất cả','Chưa xong','Đánh dấu'].map((t,v)=>btn(t,'filterMap('+v+',this)',v?'':'picked')).join('')+'</div><p class="muted empty" hidden>Không có câu phù hợp.</p></details><footer>Điểm luyện tập quy về thang 10. Mỗi câu A–D đúng được 0,25 điểm. Câu đúng/sai có 1, 2, 3, 4 ý đúng lần lượt được 0,1 / 0,25 / 0,5 / 1 điểm.</footer></div>'}
 function finish(){let left=s.ids.length-count(s);if(left&&!confirm('Còn '+left+' câu chưa làm đủ. Vẫn nộp bài?'))return;s.done=true;save();result()}
 function redo(){let g=s.g;if(g===17){s.p=0;s.done=false;s.ans={};go(0);return}delete state.sets[state.last];start(g)}
 function retry(){let ids=s.ids.filter(i=>!correct(s,i)),id=s.m+'-17';state.sets[id]={ids,m:s.m,g:17,p:0,flag:{},ans:{},title:'Ôn lại câu sai'};openSet(id)}
@@ -2409,39 +2428,19 @@ if(e.key==='ArrowLeft')go(s.p-1)
 let j='abcd1234'.indexOf(e.key.toLowerCase())
 if(j>=0&&bank[s.ids[s.p]].a.length===1)selectAnswer(0,'ABCD'[j%4])})
 const motionOK=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
-let frame=0,hoverHeader=null
-function stopWave(){
- cancelAnimationFrame(frame)
- if(!hoverHeader)return
- hoverHeader.querySelectorAll('.trace').forEach(path=>path.style.removeProperty('transform'))
- hoverHeader.style.removeProperty('--mx')
- hoverHeader.style.removeProperty('--my')
- hoverHeader=null
+let frame=0,px=0,box=null
+function moveWave(){
+ frame=0
+ if(!box?.isConnected)return
+ const r=box.getBoundingClientRect(),x=Math.max(0,Math.min(540,540*(px-r.left)/r.width))
+ const y=148.5+Math.sin(x/54+13*.081)*Math.sin(x/181)*100
+ box.lastElementChild.style.transform='translate3d('+(x*r.width/540)+'px,'+(y*r.height/290)+'px,0)'
 }
-document.addEventListener('pointermove',ev=>{
- if(!motionOK.matches||ev.pointerType!=='mouse')return
- const h=ev.target.closest('header')
- if(!h){if(hoverHeader)stopWave();return}
- hoverHeader=h
- cancelAnimationFrame(frame)
- frame=requestAnimationFrame(()=>{
-  if(!h.isConnected)return
-  const r=h.getBoundingClientRect(),b=h.querySelector('svg').getBoundingClientRect()
-  const u=(ev.clientX-r.left)/r.width,v=(ev.clientY-r.top)/r.height
-  const x=Math.max(12,Math.min(528,(ev.clientX-b.left)*540/b.width))
-  h.style.setProperty('--mx',u*100+'%')
-  h.style.setProperty('--my',v*100+'%')
-  h.querySelectorAll('.trace').forEach((path,j)=>{
-   path.style.transform='translateY('+((j-13)*((v-.5)*1.55+(u-.5)*.8))+'px)'
-  })
-  const y=148.5+Math.sin(x/54+13*.081)*Math.sin(x/181)*100
-  h.querySelector('.probe').setAttribute('transform','translate('+x+' '+y+')')
- })
-},{passive:true})
-document.addEventListener('pointerout',ev=>{if(hoverHeader&&!hoverHeader.contains(ev.relatedTarget))stopWave()})
-window.addEventListener('blur',stopWave)
-motionOK.addEventListener?.('change',stopWave)
-
+function trackWave(e){
+ if(e.pointerType!=='mouse'||!motionOK.matches)return
+ box=e.currentTarget;px=e.clientX
+ if(!frame)frame=requestAnimationFrame(moveWave)
+}
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 function lab(c){
  let art=c?[26,54].map(x=>'<g transform="translate('+x+' 24)">'+[0,1,2].map(j=>'<circle class="front" r="23" style="--delay:-'+(j*3.2/3)+'s"/>').join('')+'<circle r="3.3" fill="currentColor"/></g>').join(''):
@@ -2480,28 +2479,9 @@ function revealScore(value){
   if(anim)anim.onfinish=()=>el.remove()
  }
 }
-let card=null,magnet=null
-function clearTilt(el,props){if(el)props.forEach(k=>el.style.removeProperty('--'+k))}
-function point(e){
- const ok=e&&motionOK.matches&&e.pointerType==='mouse'
- const c=ok?e.target.closest('.grid article'):null,b=ok?e.target.closest('.gold,.glass,.primary'):null
- if(c!==card)clearTilt(card,['rx','ry'])
- if(b!==magnet)clearTilt(magnet,['dx','dy'])
- card=c;magnet=b
- for(const el of [c,b])if(el){
-  let rect=el.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5
-  if(el===c){
-   el.style.setProperty('--x',(x+.5)*100+'%');el.style.setProperty('--y',(y+.5)*100+'%')
-   el.style.setProperty('--rx',-y*2.4+'deg');el.style.setProperty('--ry',x*2.8+'deg')
-  }else{el.style.setProperty('--dx',x*7+'px');el.style.setProperty('--dy',(y*5-2)+'px')}
- }
-}
-document.addEventListener('pointermove',point,{passive:true})
-document.addEventListener('pointerout',e=>{if(!e.relatedTarget)point(null)})
-window.addEventListener('blur',()=>point(null))
 document.addEventListener('pointerdown',e=>{
  let b=e.target.closest('button:enabled')
- if(!b||e.button!==0||reduced.matches||!b.animate)return
+ if(!b||b.closest('.stage')||e.button!==0||reduced.matches||!b.animate)return
  let r=b.getBoundingClientRect(),wrap=document.createElement('div'),dot=document.createElement('i')
  wrap.className='touchfx';wrap.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px'
  dot.style.cssText='width:180px;height:180px;left:'+(e.clientX-r.left-90)+'px;top:'+(e.clientY-r.top-90)+'px'
