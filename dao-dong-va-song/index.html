@@ -180,6 +180,39 @@ body{background:linear-gradient(180deg,var(--bg-subtle),var(--bg) 580px) fixed}n
  button:enabled:not(.topic):not(.opt):not(.logo):active{transform:scale(.98)}
 }
 @media (prefers-reduced-motion:reduce){header::before,.probe{display:none}button:enabled:hover{transform:none!important}}
+
+.grid h3 .lab{width:79px;height:44px;display:block;overflow:visible}
+.grid h3{margin-bottom:0}
+.lab .pend{transform-origin:40px 5px}
+.lab .front{transform-box:fill-box;transform-origin:center;opacity:.5}
+.tick{flex:none;width:18px;height:18px;vertical-align:middle;margin-left:auto}
+.opt span{flex:1}
+.score{display:flex;align-items:center;gap:18px;margin:18px 0;font-size:clamp(32px,6vw,46px)}
+.score svg{width:82px;height:82px;flex:none;transform:rotate(-90deg)}
+.stage.panel{position:relative;overflow:hidden}
+.spark,.touchfx{position:absolute;pointer-events:none;border-radius:50%;z-index:4}
+.touchfx{position:fixed;overflow:hidden;border-radius:12px}
+.touchfx i{position:absolute;background:radial-gradient(circle,#73baf230 35%,#9bcfff68 68%,transparent 70%);border-radius:50%}
+@media(max-width:760px){.grid h3 .lab{width:55px;height:34px}.score svg{width:59px;height:59px}.score{gap:10px}}
+@media(max-width:365px){.grid h3 .lab{width:36px;height:29px}.grid h3{gap:4px;font-size:21px}}
+@media(prefers-reduced-motion:no-preference){
+ .swell{animation:swell 5s ease-in-out infinite alternate;transform-origin:270px 146px}
+ .beam{animation:beam 10s linear infinite}
+ .pend{animation:swing 2.5s ease-in-out infinite}
+ .lab .front{animation:spread 3.2s linear infinite;animation-delay:var(--delay)}
+ .grid article{transition:transform .24s ease-out,box-shadow .24s,border-color .2s}
+ @keyframes swell{from{transform:scaleY(.84) skewX(-3deg)}to{transform:scaleY(1.02) skewX(3deg)}}
+ @keyframes beam{to{stroke-dashoffset:-1000}}
+ @keyframes swing{0%,100%{transform:rotate(-34deg)}50%{transform:rotate(34deg)}}
+ @keyframes spread{from{transform:scale(.09);opacity:1}to{transform:scale(1);opacity:0}}
+ @media(hover:hover) and (pointer:fine){
+ .grid article{transform:perspective(1150px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+ .grid article::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(180px circle at var(--x) var(--y),#66b7ff26,transparent);opacity:0;transition:opacity .25s}
+ .grid article+article::after{background:radial-gradient(180px circle at var(--x) var(--y),#efb25229,transparent)}
+ .grid article:hover::after{opacity:1}
+ button.gold:enabled:hover,button.glass:enabled:hover,button.primary:enabled:hover{transform:translate(var(--dx,0px),var(--dy,-2px))}
+ }}
+@media(prefers-reduced-motion:reduce){.beam{display:none}.lab .front{opacity:.42}.lab .front:nth-of-type(2){transform:scale(.55)}}
 </style><body><nav><button class="logo" onclick="home()"><svg width="38" height="38" viewBox="0 0 38 38"><path d="M4 19 Q11 0 19 19T34 19" stroke="#a8d6ff" fill="none" stroke-width="2.5"/><circle cx="19" cy="19" r="3" fill="#edc58d"/></svg>VẬT LÍ 11</button><div class="tools"><span class="name">Na béo</span><button id="theme" onclick="state.dark=!state.dark;theme();save()"></button></div></nav><div id="notice"></div><main id="app"></main><script>
 const bank=[
  {
@@ -2314,13 +2347,14 @@ function theme(){document.documentElement.dataset.theme=state.dark?'dark':'light
 theme()
 const all=bank.map((q,i)=>i),filter=g=>all.filter(i=>g==12||bank[i].g==g||g==13+bank[i].c||g==15&&bank[i].a.length==4)
 function wave(){
-let paths=''
+let paths='',beam=''
 for(let j=0;j<26;j++){
 let d=''
 for(let x=0;x<=540;x+=2){let y=146+Math.sin(x/54+j*.081)*Math.sin(x/181)*100+(j-12)*2.5;d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+if(j===13)beam='<path class="beam" pathLength="1000" stroke="#fff7d6" stroke-linecap="round" stroke-width="5" stroke-dasharray="1 249" d="'+d+'"/>'
 paths+='<path class="trace" d="'+d+'" stroke="'+(j==13?'#ffd394':'#88cbff')+'" opacity="'+(j==13?1:.22+j*.012)+'" stroke-width="'+(j==13?2.4:1)+'"/>'
 }
-return '<svg aria-hidden="true" viewBox="0 0 540 290" fill="none" preserveAspectRatio="none"><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#92bce1" opacity=".3"/></pattern><rect width="100%" height="100%" fill="url(#dots)"/><path d="M0 146H540 M285 10V280" stroke="#8fb8dd" opacity=".45" stroke-dasharray="4 5"/>'+paths+'<g class="probe" transform="translate(270 124)"><circle r="18" fill="#ffd398" opacity=".16"/><circle r="10" stroke="#ffdda7" opacity=".7"/><circle r="4.5" fill="#ffdc9f" stroke="#fff"/></g></svg>'}
+return '<svg aria-hidden="true" viewBox="0 0 540 290" fill="none" preserveAspectRatio="none"><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#92bce1" opacity=".3"/></pattern><rect width="100%" height="100%" fill="url(#dots)"/><path d="M0 146H540 M285 10V280" stroke="#8fb8dd" opacity=".45" stroke-dasharray="4 5"/><g class="swell">'+paths+beam+'<g class="probe" transform="translate(270 124)"><circle r="18" fill="#ffd398" opacity=".16"/><circle r="10" stroke="#ffdda7" opacity=".7"/><circle r="4.5" fill="#ffdc9f" stroke="#fff"/></g></g></svg>'}
 function plot(){return '<svg class="plot" viewBox="0 0 430 190" role="img" aria-label="Đồ thị li độ theo thời gian, xuất phát tại gốc theo chiều âm"><path stroke="currentColor" fill="none" d="M40 180V10l-4 8m4-8 4 8M27 96H418l-8-4m8 4-8 4"/><path stroke="currentColor" opacity=".35" stroke-dasharray="4 4" d="M40 35H391M40 157H391"/><path fill="none" stroke="var(--accent)" stroke-width="3" d="'+Array.from({length:352},(_,x)=>(x?'L':'M')+(40+x)+' '+(96+61*Math.sin(x*Math.PI/78))).join('')+'"/><g fill="currentColor" font-size="15"><text x="50" y="18">x (cm)</text><text x="388" y="84">t (s)</text><text x="21" y="40">2</text><text x="10" y="163">−2</text><text x="20" y="114">0</text>'+[1,2,3,4].map(n=>'<text x="'+(40+n*78+(n%2?4:5))+'" y="'+(n%2?116:86)+'">0,'+n*2+'</text>').join('')+'</g></svg>'}
 const count=t=>t?t.ids.filter(i=>full(t,i)).length:0,full=(t,i)=>t.ans[i]?.length===bank[i].a.length&&!t.ans[i].includes('-'),correct=(t,i)=>t.ans[i]===bank[i].a
 const bar=(a,b)=>'<div class="bar"><div style="width:'+100*a/b+'%"></div></div>',btn=(label,action,cls='',other='')=>'<button class="'+cls+'" onclick="'+action+'" '+other+'>'+label+'</button>'
@@ -2331,7 +2365,7 @@ for(let t of Object.values(sets))if(t.m===m)t.ids.forEach(i=>{if(full(t,i))done.
 app.innerHTML='<header>'+wave()+'<div><small>Wave Atelier · Học kì I · 2026–2027</small><h1>Dao động <i>&</i> Sóng</h1><p>107 câu trắc nghiệm &nbsp; · &nbsp; 15 câu đúng/sai</p><div class="tools">'+btn(resume?'Tiếp tục bài làm →':'Làm cả bộ →',resume?'openSet(state.last)':'start(12)','gold')+btn('Trộn 20 câu','start(16)','glass')+'</div></div></header>'+
 '<div class="row section"><h2>Chọn chủ đề</h2><div class="tools switch">'+['Luyện tập','Thi thử'].map((v,i)=>btn(v,'state.mode='+i+';save();home()',m===i?'active':'')).join('')+'</div></div><div class="row muted" style="margin-bottom:16px"><span>'+(m?'Có thể đổi đáp án đến khi nộp bài.':'Chấm và hiện lời giải sau mỗi câu.')+'</span><b class="progress"><span class="ring" style="--pc:'+done.size/1.22+'%">'+Math.round(done.size/1.22)+'%</span>'+done.size+' / 122 câu</b></div><div class="grid">'+chap.map((name,c)=>{
 let list=filter(13+c),n=list.filter(i=>done.has(i)).length
-return '<article><div class="row"><div><small class="tag">Chương '+(c+1)+' · '+list.length+' câu</small><h3>'+name+'<svg aria-hidden="true" viewBox="0 0 72 32" fill="none" stroke="currentColor" stroke-width="2"><path opacity=".35" stroke-dasharray="3 3" d="M0 16H72"/><path d="'+(c?'M1 16Q10 -10 19 16T37 16T55 16T73 16':'M1 16C6 -5 13 -3 18 16S30 30 35 16S46 8 51 16S61 21 71 16')+'"/></svg></h3></div>'+btn('Cả chương →','start('+(13+c)+')')+'</div>'+bar(n,list.length)+titles.map((v,g)=>{
+return '<article><div class="row"><div><small class="tag">Chương '+(c+1)+' · '+list.length+' câu</small><h3>'+name+lab(c)+'</h3></div>'+btn('Cả chương →','start('+(13+c)+')')+'</div>'+bar(n,list.length)+titles.map((v,g)=>{
 if((g<5)!==(!c))return ''
 let ids=filter(g),k=ids.filter(i=>done.has(i)).length
 return btn('<b>'+(g==4||g==10?'ĐS':'0'+(c?g-4:g+1))+'</b>'+v+'<span>'+(k?k+'/':'')+ids.length+' câu ›</span>','start('+g+')','topic')
@@ -2346,18 +2380,18 @@ state.sets[id]={ids,m:state.mode,ans:{},flag:{},p:0,g,title:titles[g]||['Cả b�
 }
 openSet(id)}
 function openSet(id){state.last=id;s=state.sets[id];save();s.done?result():go(s.p)}
-function go(p){if(p<0||p>=s.ids.length)return;s.p=p;save();render();scrollTo(0,0)}
+function go(p){if(p<0||p>=s.ids.length)return;let dx=p<s.p?-16:16;s.p=p;save();render();scrollTo(0,0);fx(document.querySelector('.stage article'),[{transform:'translateX('+dx+'px)',opacity:.45},{transform:'none',opacity:1}],215)}
 function selectAnswer(j,v){
 let i=s.ids[s.p],q=bank[i]
 if(s.done||(!s.m&&full(s,i)))return
-let a=(s.ans[i]||'-'.repeat(q.a.length)).split('');a[j]=v;s.ans[i]=a.join('');save();render()
+const prev=count(s);let a=(s.ans[i]||'-'.repeat(q.a.length)).split('');a[j]=v;s.ans[i]=a.join('');save();render();feedback(i);if(count(s)>prev)fx(document.querySelector('.stage .bar div'),[{width:100*prev/s.ids.length+'%'},{width:100*count(s)/s.ids.length+'%'}],420)
 }
 function filterMap(v,el){const d=el.closest('details');d.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('picked',b===el));let n=0;d.querySelectorAll('.map button').forEach((b,p)=>{const i=s.ids[p];b.hidden=v===1?full(s,i):v===2?!s.flag[i]:false;if(!b.hidden)n++});d.querySelector('.empty').hidden=n>0}
 function grid(){return '<div class="map">'+s.ids.map((i,p)=>btn((s.flag[i]?'★':'')+(p+1),'go('+p+')',((s.done||!s.m&&full(s,i))?correct(s,i)?'good':'bad':s.ans[i]?'picked':'')+(p===s.p?' here':''))).join('')+'</div>'}
 function render(){
 let i=s.ids[s.p],q=bank[i],a=s.ans[i]||'',tf=q.a.length>1,show=s.done||!s.m&&full(s,i),n=count(s),total=s.ids.length
 function choice(j,v,label){let right=q.a[j]===v,chosen=a[j]===v
-return btn(label+(show&&right?' ✓':show&&chosen?' ✕':''),'selectAnswer('+j+',\''+v+'\')',(tf?'':'opt ')+(show?right?'good':chosen?'bad':'':chosen?'picked':''),show?'disabled':'aria-pressed="'+chosen+'"')}
+return btn(label+(show&&right?' <svg class="tick" viewBox="0 0 24 24" aria-label="Đáp án đúng"><path d="M3 12L9 18L21 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="28" fill="none"/></svg>':show&&chosen?' ✕':''),'selectAnswer('+j+',\''+v+'\')',(tf?'':'opt ')+(show?right?'good':chosen?'bad':'':chosen?'picked':''),show?'disabled':'aria-pressed="'+chosen+'"')}
 app.innerHTML='<div class="stage"><div class="row">'+btn('← Chủ đề','home()')+'<strong>'+s.title+'</strong>'+btn(s.done?'Kết quả':'Nộp bài',s.done?'result()':'finish()','primary')+'</div>'+bar(n,total)+'<div class="row muted" style="margin-bottom:12px"><b>'+(s.done?'Xem lại':s.m?'Thi thử':'Luyện tập')+' · '+(s.p+1)+' / '+total+'</b>Đã làm '+n+' câu</div><article><div class="row"><small class="tag">'+chap[q.c]+' · '+(tf?'Đ/S':'A–D')+' · Câu '+q.n+' · Trang '+q.p+'</small>'+btn(s.flag[i]?'★ Đã đánh dấu':'☆ Đánh dấu','s.flag['+i+']=!s.flag['+i+'];save();render()')+'</div><div class="question">'+q.t+'</div>'+(q.p==6&&tf&&q.n==4?plot():'')+
 q.o.map((o,j)=>tf?'<div class="tf"><b>'+'abcd'[j]+')</b> '+o+'<div class="pair">'+choice(j,'Đ','Đúng')+choice(j,'S','Sai')+'</div>'+(show?'<div class="note"><b>'+(a[j]&&a[j]!='-'?'Đã chọn '+a[j]:'Chưa chọn')+' · '+(q.a[j]=='Đ'?'Đúng':'Sai')+'</b> — '+q.e[j]+'</div>':'')+'</div>':choice(0,'ABCD'[j],'<b class="key">'+'ABCD'[j]+'</b><span>'+o+'</span>')).join('')+
 (show?'<div class="note" role="status"><b>'+(correct(s,i)?'Chính xác':!a?'Bỏ trống':'Chưa đúng')+' · Đáp án '+q.a+'</b>'+(!tf?'<br>'+q.e[0]:'')+'</div>':'')+
@@ -2368,7 +2402,7 @@ function retry(){let ids=s.ids.filter(i=>!correct(s,i)),id=s.m+'-17';state.sets[
 function result(){
 let max=0,sum=0,good=0
 for(let i of s.ids){let a=bank[i].a,k=[...a].filter((v,j)=>s.ans[i]?.[j]===v).length;max+=a.length==1?.25:1;sum+=a.length==1?k*.25:[0,.1,.25,.5,1][k];good+=Number(correct(s,i))}
-app.innerHTML='<div class="stage panel"><small>Kết quả · '+s.title+'</small><div class="score">'+(10*sum/max).toFixed(2).replace('.',',')+' / 10</div><p>Đúng trọn vẹn '+good+' / '+s.ids.length+' câu · '+(s.ids.length-count(s))+' câu chưa làm đủ</p><div class="tools">'+(good<s.ids.length?btn('Ôn câu sai và bỏ sót','retry()','primary'):'')+btn('Làm lại','redo()')+btn('Về chủ đề','home()')+'</div><p>Chọn số thứ tự để xem lời giải.</p>'+grid()+'</div>';scrollTo(0,0)}
+app.innerHTML='<div class="stage panel"><small>Kết quả · '+s.title+'</small><div class="score">'+(10*sum/max).toFixed(2).replace('.',',')+' / 10</div><p>Đúng trọn vẹn '+good+' / '+s.ids.length+' câu · '+(s.ids.length-count(s))+' câu chưa làm đủ</p><div class="tools">'+(good<s.ids.length?btn('Ôn câu sai và bỏ sót','retry()','primary'):'')+btn('Làm lại','redo()')+btn('Về chủ đề','home()')+'</div><p>Chọn số thứ tự để xem lời giải.</p>'+grid()+'</div>';scrollTo(0,0);revealScore(10*sum/max)}
 document.addEventListener('keydown',e=>{if(!s||!document.querySelector('.question')||e.metaKey||e.ctrlKey||e.altKey)return
 if(e.key==='ArrowRight')go(s.p+1)
 if(e.key==='ArrowLeft')go(s.p-1)
@@ -2407,6 +2441,73 @@ document.addEventListener('pointermove',ev=>{
 document.addEventListener('pointerout',ev=>{if(hoverHeader&&!hoverHeader.contains(ev.relatedTarget))stopWave()})
 window.addEventListener('blur',stopWave)
 motionOK.addEventListener?.('change',stopWave)
+
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+function lab(c){
+ let art=c?[26,54].map(x=>'<g transform="translate('+x+' 24)">'+[0,1,2].map(j=>'<circle class="front" r="23" style="--delay:-'+(j*3.2/3)+'s"/>').join('')+'<circle r="3.3" fill="currentColor"/></g>').join(''):
+ '<path d="M21 5H59M40 5V36" stroke-dasharray="2 3" opacity=".5"/><path d="M21 29Q40 44 59 29" opacity=".3"/><g class="pend"><path d="M40 5V35"/><circle cx="40" cy="35" r="6" fill="currentColor"/><circle cx="38" cy="33" r="1.6" fill="#ffc872" stroke="none"/></g><circle cx="40" cy="5" r="2" fill="currentColor"/>'
+ return '<svg aria-hidden="true" class="lab" viewBox="0 0 80 48" stroke="currentColor" stroke-width="1.6" fill="none">'+art+'</svg>'
+}
+function fx(el,frames,duration=260){
+ if(el&&!reduced.matches&&el.animate)return el.animate(frames,{duration,easing:'cubic-bezier(.2,.7,.25,1)'})
+}
+function feedback(i){
+ const bar=document.querySelector('.stage .bar div')
+ if(!s.m&&full(s,i)){
+  if(!correct(s,i))fx(document.querySelector('.bad'),[0,-4,4,-2,2,0].map(x=>({transform:'translateX('+x+'px)'})),320)
+  document.querySelectorAll('.tick path').forEach(p=>fx(p,[{strokeDashoffset:28},{strokeDashoffset:0}],420))
+  document.querySelectorAll('.note').forEach(el=>fx(el,[{opacity:.2,transform:'translateY(6px)'},{opacity:1,transform:'none'}]))
+ }
+}
+function revealScore(value){
+ const score=document.querySelector('.score'),end=score.textContent
+ score.innerHTML='<svg aria-hidden="true" viewBox="0 0 90 90" fill="none" stroke-width="7"><circle cx="45" cy="45" r="40" stroke="var(--rule)"/><circle cx="45" cy="45" r="40" pathLength="100" stroke="var(--accent)" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="'+(100-value*10)+'"/></svg><span>'+end+'</span>'
+ if(reduced.matches)return
+ fx(score.querySelector('circle:last-child'),[{strokeDashoffset:100},{strokeDashoffset:100-value*10}],850)
+ const label=score.querySelector('span'),t0=performance.now()
+ function step(now){
+  if(!score.isConnected)return
+  let t=Math.min(1,(now-t0)/800)
+  label.textContent=t>=1||reduced.matches?end:(value*(1-(1-t)**3)).toFixed(2).replace('.',',')+' / 10'
+  if(t<1&&!reduced.matches)requestAnimationFrame(step)
+ }
+ requestAnimationFrame(step)
+ if(value>=8)for(let j=0;j<24;j++){
+  const el=document.createElement('i'),a=j*Math.PI/12,r=45+Math.random()*75
+  el.className='spark';el.style.cssText='width:5px;height:5px;background:'+(j%2?'#e6ac50':'#69b5ef')+';left:'+score.querySelector('svg').offsetWidth/2+'px;top:50%'
+  score.style.position='relative';score.append(el)
+  const anim=fx(el,[{transform:'translate(0,0)',opacity:0},{opacity:1,offset:.17},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px)',opacity:0}],900+j*12)
+  if(anim)anim.onfinish=()=>el.remove()
+ }
+}
+let card=null,magnet=null
+function clearTilt(el,props){if(el)props.forEach(k=>el.style.removeProperty('--'+k))}
+function point(e){
+ const ok=e&&motionOK.matches&&e.pointerType==='mouse'
+ const c=ok?e.target.closest('.grid article'):null,b=ok?e.target.closest('.gold,.glass,.primary'):null
+ if(c!==card)clearTilt(card,['rx','ry'])
+ if(b!==magnet)clearTilt(magnet,['dx','dy'])
+ card=c;magnet=b
+ for(const el of [c,b])if(el){
+  let rect=el.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5
+  if(el===c){
+   el.style.setProperty('--x',(x+.5)*100+'%');el.style.setProperty('--y',(y+.5)*100+'%')
+   el.style.setProperty('--rx',-y*2.4+'deg');el.style.setProperty('--ry',x*2.8+'deg')
+  }else{el.style.setProperty('--dx',x*7+'px');el.style.setProperty('--dy',(y*5-2)+'px')}
+ }
+}
+document.addEventListener('pointermove',point,{passive:true})
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget)point(null)})
+window.addEventListener('blur',()=>point(null))
+document.addEventListener('pointerdown',e=>{
+ let b=e.target.closest('button:enabled')
+ if(!b||e.button!==0||reduced.matches||!b.animate)return
+ let r=b.getBoundingClientRect(),wrap=document.createElement('div'),dot=document.createElement('i')
+ wrap.className='touchfx';wrap.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px'
+ dot.style.cssText='width:180px;height:180px;left:'+(e.clientX-r.left-90)+'px;top:'+(e.clientY-r.top-90)+'px'
+ wrap.append(dot);document.body.append(wrap)
+ fx(dot,[{transform:'scale(0)',opacity:.95},{transform:'scale(1.25)',opacity:0}],410).onfinish=()=>wrap.remove()
+},{passive:true})
 
 home()
 </script></body></html>
