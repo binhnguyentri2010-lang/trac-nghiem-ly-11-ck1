@@ -152,7 +152,35 @@ body{background:linear-gradient(180deg,var(--bg-subtle),var(--bg) 580px) fixed}n
 @media(hover:hover){.topic:hover:enabled{color:var(--accent);box-shadow:none;background:var(--surface-tinted)}.gold:hover,.glass:hover{transform:translateY(-2px)}.opt:enabled:hover{background:var(--accent-soft)}}
 @media(max-width:760px){header{padding:24px 18px 81px}header svg{width:100%;bottom:-15px}header .tools button{font-size:14px;padding:10px 13px}header p{margin:10px 0 16px}header small{font-size:10px}nav{padding:10px 0}.section{margin-top:20px}.grid article{padding:0 15px 5px}.grid article>.row{margin:0 -15px;padding:15px}.grid h3{font-size:24px;gap:9px}.grid h3 svg{width:46px}.grid .row button{font-size:13px;padding:8px}.topic{font-size:15px}.topic span{font-size:13px}.stage article{padding:14px 14px 0}.stage>.row:first-child strong{order:3;max-width:100%;width:100%;text-align:left;font-size:18px}.stage .tag{letter-spacing:0;font-size:11px}.stage article>.row:first-child button{font-size:13px;padding:8px}.stage article .foot{margin-top:12px}.stage .opt{font-size:16px}.progress{gap:6px}.ring{width:32px;height:32px}.section+.row{font-size:13px}.section+.row>span{max-width:54%}.filters{gap:5px}.filters button{padding:8px;font-size:13px}}
 @media(max-width:365px){header .tools button{padding:8px;font-size:13px}header small{letter-spacing:.7px}.grid h3 svg{display:none}.stage article .foot button{min-width:0}.stage article>.row:first-child button{font-size:12px}.section+.row>span{max-width:50%}.topic{gap:6px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style><body><nav><button class="logo" onclick="home()"><svg width="38" height="38" viewBox="0 0 38 38"><path d="M4 19 Q11 0 19 19T34 19" stroke="#a8d6ff" fill="none" stroke-width="2.5"/><circle cx="19" cy="19" r="3" fill="#edc58d"/></svg>VẬT LÍ 11</button><div class="tools"><span class="name">Na béo</span><button id="theme" onclick="state.dark=!state.dark;theme();save()"></button></div></nav><div id="notice"></div><main id="app"></main><script>
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (hover:hover) and (pointer:fine){
+ header::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px circle at var(--mx,75%) var(--my,50%),#81d4ff2b,transparent);opacity:0}
+ header:hover::before,header:hover .probe{opacity:1}
+ .probe{opacity:0;pointer-events:none}
+ .grid article:hover{border-color:var(--accent-border);box-shadow:0 9px 24px #102b4515}
+ .grid article+article:hover{border-color:var(--brass-border)}
+ .topic:hover:enabled{background:linear-gradient(90deg,var(--accent-soft),transparent);border-radius:9px;border-color:transparent}
+ .grid article+article .topic:hover{background:linear-gradient(90deg,var(--brass-soft),transparent);color:var(--brass)}
+ .topic:hover b,.opt:enabled:not(.picked):hover .key{background:var(--accent);color:var(--bg)}
+ .grid article+article .topic:hover b{background:var(--brass);color:var(--surface)}
+ .opt:enabled:not(.picked):hover{box-shadow:inset 3px 0 var(--accent),var(--shadow-sm);border-color:var(--accent)}
+ .opt:enabled.picked:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+ .gold:hover:enabled{box-shadow:0 4px 20px #ffc76c55}
+ summary:hover{color:var(--accent)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ button,.grid article,.topic b,.topic span,.key,summary,.grid h3 svg{transition:transform .21s ease-out,box-shadow .2s,background-color .18s,color .18s,border-color .18s}
+ header::before,.probe{transition:opacity .3s}
+ .trace{transition:transform .32s ease-out}
+ .grid article:hover h3 svg{transform:scale(1.12)}
+ .topic:hover b{transform:translateX(3px) scale(1.04)}
+ .topic:hover span{transform:translateX(-4px)}
+ .opt:enabled:hover .key{transform:scale(1.08)}
+ button:enabled:not(.topic):not(.opt):not(.logo):hover{transform:translateY(-2px)}
+ button:enabled:not(.topic):not(.opt):not(.logo):active{transform:scale(.98)}
+}
+@media (prefers-reduced-motion:reduce){header::before,.probe{display:none}button:enabled:hover{transform:none!important}}
+</style><body><nav><button class="logo" onclick="home()"><svg width="38" height="38" viewBox="0 0 38 38"><path d="M4 19 Q11 0 19 19T34 19" stroke="#a8d6ff" fill="none" stroke-width="2.5"/><circle cx="19" cy="19" r="3" fill="#edc58d"/></svg>VẬT LÍ 11</button><div class="tools"><span class="name">Na béo</span><button id="theme" onclick="state.dark=!state.dark;theme();save()"></button></div></nav><div id="notice"></div><main id="app"></main><script>
 const bank=[
  {
   "c": 0,
@@ -2290,9 +2318,9 @@ let paths=''
 for(let j=0;j<26;j++){
 let d=''
 for(let x=0;x<=540;x+=2){let y=146+Math.sin(x/54+j*.081)*Math.sin(x/181)*100+(j-12)*2.5;d+=(x?'L':'M')+x+' '+y.toFixed(1)}
-paths+='<path d="'+d+'" stroke="'+(j==13?'#ffd394':'#88cbff')+'" opacity="'+(j==13?1:.22+j*.012)+'" stroke-width="'+(j==13?2.4:1)+'"/>'
+paths+='<path class="trace" d="'+d+'" stroke="'+(j==13?'#ffd394':'#88cbff')+'" opacity="'+(j==13?1:.22+j*.012)+'" stroke-width="'+(j==13?2.4:1)+'"/>'
 }
-return '<svg aria-hidden="true" viewBox="0 0 540 290" fill="none" preserveAspectRatio="none"><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#92bce1" opacity=".3"/></pattern><rect width="100%" height="100%" fill="url(#dots)"/><path d="M0 146H540 M285 10V280" stroke="#8fb8dd" opacity=".45" stroke-dasharray="4 5"/>'+paths+'</svg>'}
+return '<svg aria-hidden="true" viewBox="0 0 540 290" fill="none" preserveAspectRatio="none"><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#92bce1" opacity=".3"/></pattern><rect width="100%" height="100%" fill="url(#dots)"/><path d="M0 146H540 M285 10V280" stroke="#8fb8dd" opacity=".45" stroke-dasharray="4 5"/>'+paths+'<g class="probe" transform="translate(270 124)"><circle r="18" fill="#ffd398" opacity=".16"/><circle r="10" stroke="#ffdda7" opacity=".7"/><circle r="4.5" fill="#ffdc9f" stroke="#fff"/></g></svg>'}
 function plot(){return '<svg class="plot" viewBox="0 0 430 190" role="img" aria-label="Đồ thị li độ theo thời gian, xuất phát tại gốc theo chiều âm"><path stroke="currentColor" fill="none" d="M40 180V10l-4 8m4-8 4 8M27 96H418l-8-4m8 4-8 4"/><path stroke="currentColor" opacity=".35" stroke-dasharray="4 4" d="M40 35H391M40 157H391"/><path fill="none" stroke="var(--accent)" stroke-width="3" d="'+Array.from({length:352},(_,x)=>(x?'L':'M')+(40+x)+' '+(96+61*Math.sin(x*Math.PI/78))).join('')+'"/><g fill="currentColor" font-size="15"><text x="50" y="18">x (cm)</text><text x="388" y="84">t (s)</text><text x="21" y="40">2</text><text x="10" y="163">−2</text><text x="20" y="114">0</text>'+[1,2,3,4].map(n=>'<text x="'+(40+n*78+(n%2?4:5))+'" y="'+(n%2?116:86)+'">0,'+n*2+'</text>').join('')+'</g></svg>'}
 const count=t=>t?t.ids.filter(i=>full(t,i)).length:0,full=(t,i)=>t.ans[i]?.length===bank[i].a.length&&!t.ans[i].includes('-'),correct=(t,i)=>t.ans[i]===bank[i].a
 const bar=(a,b)=>'<div class="bar"><div style="width:'+100*a/b+'%"></div></div>',btn=(label,action,cls='',other='')=>'<button class="'+cls+'" onclick="'+action+'" '+other+'>'+label+'</button>'
@@ -2346,5 +2374,39 @@ if(e.key==='ArrowRight')go(s.p+1)
 if(e.key==='ArrowLeft')go(s.p-1)
 let j='abcd1234'.indexOf(e.key.toLowerCase())
 if(j>=0&&bank[s.ids[s.p]].a.length===1)selectAnswer(0,'ABCD'[j%4])})
+const motionOK=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)')
+let frame=0,hoverHeader=null
+function stopWave(){
+ cancelAnimationFrame(frame)
+ if(!hoverHeader)return
+ hoverHeader.querySelectorAll('.trace').forEach(path=>path.style.removeProperty('transform'))
+ hoverHeader.style.removeProperty('--mx')
+ hoverHeader.style.removeProperty('--my')
+ hoverHeader=null
+}
+document.addEventListener('pointermove',ev=>{
+ if(!motionOK.matches||ev.pointerType!=='mouse')return
+ const h=ev.target.closest('header')
+ if(!h){if(hoverHeader)stopWave();return}
+ hoverHeader=h
+ cancelAnimationFrame(frame)
+ frame=requestAnimationFrame(()=>{
+  if(!h.isConnected)return
+  const r=h.getBoundingClientRect(),b=h.querySelector('svg').getBoundingClientRect()
+  const u=(ev.clientX-r.left)/r.width,v=(ev.clientY-r.top)/r.height
+  const x=Math.max(12,Math.min(528,(ev.clientX-b.left)*540/b.width))
+  h.style.setProperty('--mx',u*100+'%')
+  h.style.setProperty('--my',v*100+'%')
+  h.querySelectorAll('.trace').forEach((path,j)=>{
+   path.style.transform='translateY('+((j-13)*((v-.5)*1.55+(u-.5)*.8))+'px)'
+  })
+  const y=148.5+Math.sin(x/54+13*.081)*Math.sin(x/181)*100
+  h.querySelector('.probe').setAttribute('transform','translate('+x+' '+y+')')
+ })
+},{passive:true})
+document.addEventListener('pointerout',ev=>{if(hoverHeader&&!hoverHeader.contains(ev.relatedTarget))stopWave()})
+window.addEventListener('blur',stopWave)
+motionOK.addEventListener?.('change',stopWave)
+
 home()
 </script></body></html>
